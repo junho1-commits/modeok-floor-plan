@@ -1,0 +1,7628 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026학년도 모덕초등학교 교실 배치도 - 통합 인터랙티브 에디터</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+  <style>
+    :root {
+      --primary: #0F172A;
+      --accent: #2563EB;
+      --accent-hover: #1D4ED8;
+      --success: #059669;
+      --warning: #D97706;
+      --danger: #DC2626;
+      --bg: #F1F5F9;
+      --card: #FFFFFF;
+      --border: #E2E8F0;
+      --text: #0F172A;
+      --text-muted: #64748B;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 18px;
+    }
+
+    .container { max-width: 1720px; margin: 0 auto; }
+
+    /* Navigation Bar */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 14px;
+      background: var(--card);
+      padding: 16px 24px;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+      border: 1px solid var(--border);
+    }
+
+    .title-group h1 {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .title-group p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Tab Controls */
+    .tab-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      background: var(--card);
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: #F8FAFC;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn:hover {
+      background: #EDF2F7;
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: #1E293B;
+      color: #FFFFFF;
+      box-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.2);
+    }
+
+    .tab-badge {
+      background: rgba(255,255,255,0.2);
+      padding: 2px 7px;
+      border-radius: 10px;
+      font-size: 11px;
+    }
+
+    /* Action Buttons */
+    .controls-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      text-decoration: none;
+      user-select: none;
+    }
+
+    .btn-edit {
+      background: #4F46E5;
+      color: #FFFFFF;
+      box-shadow: 0 2px 4px rgba(79, 70, 229, 0.25);
+    }
+    .btn-edit:hover { background: #4338CA; }
+    .btn-edit.active {
+      background: #DC2626;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.25);
+      animation: pulse-border 1.5s infinite;
+    }
+
+    @keyframes pulse-border {
+      0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.4); }
+      70% { box-shadow: 0 0 0 8px rgba(220, 38, 38, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+    }
+
+    .btn-secondary { background: #F8FAFC; border-color: var(--border); color: var(--text); }
+    .btn-secondary:hover { background: #EDF2F7; }
+    .btn-primary { background: var(--accent); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-reset { background: #FFF1F2; border-color: #FECDD3; color: #BE123C; }
+    .btn-reset:hover { background: #FFE4E6; }
+
+    .search-box { position: relative; }
+    .search-box input {
+      padding: 9px 14px 9px 36px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13.5px;
+      width: 190px;
+      outline: none;
+      transition: all 0.2s;
+      background: #F8FAFC;
+    }
+    .search-box input:focus {
+      border-color: var(--accent);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+      width: 230px;
+    }
+    .search-box svg {
+      position: absolute; left: 11px; top: 50%; transform: translateY(-50%);
+      width: 16px; height: 16px; fill: var(--text-muted);
+    }
+
+    /* Font Scale Controls */
+    .font-scale-group {
+      display: inline-flex;
+      align-items: center;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px 6px;
+      gap: 5px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    }
+    .font-scale-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #475569;
+      padding: 0 4px;
+      user-select: none;
+    }
+    .btn-scale {
+      width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: bold;
+      color: #1E293B;
+      transition: all 0.15s;
+    }
+    .btn-scale:hover {
+      background: #E2E8F0;
+      border-color: #94A3B8;
+    }
+    .scale-badge {
+      font-size: 13px;
+      font-weight: 800;
+      color: #0F172A;
+      min-width: 44px;
+      text-align: center;
+      user-select: none;
+    }
+    .btn-scale-reset {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 7px;
+      background: #F1F5F9;
+      border: 1px solid #CBD5E1;
+      border-radius: 5px;
+      color: #64748B;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-scale-reset:hover {
+      background: #E2E8F0;
+      color: #0F172A;
+    }
+
+    /* Status Banner */
+    .status-banner {
+      display: none;
+      background: #EEF2FF;
+      border: 1px solid #C7D2FE;
+      color: #3730A3;
+      padding: 10px 18px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      font-size: 13.5px;
+      font-weight: 500;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .status-banner.show { display: flex; }
+
+    /* Map Display Frame */
+    .map-frame {
+      background: var(--card);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 15px -3px rgba(0,0,0,0.07);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .map-svg { display: block; width: 100%; height: auto; }
+
+    /* Interactive cell styles */
+    .cell-group { transition: all 0.15s ease; }
+    body.edit-mode .cell-group.editable { cursor: pointer; }
+    body.edit-mode .cell-group.editable:hover rect.cell-bg {
+      filter: brightness(0.92);
+      stroke: #4F46E5 !important;
+      stroke-width: 2.2px !important;
+    }
+    body.edit-mode .cell-group.editable:hover text {
+      fill: #4338CA !important;
+      font-weight: bold !important;
+    }
+
+    .cell-group.highlighted rect.cell-bg {
+      stroke: #EF4444 !important;
+      stroke-width: 3.5px !important;
+      filter: drop-shadow(0 0 6px rgba(239, 68, 68, 0.6));
+    }
+
+    /* Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(15, 23, 42, 0.5);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      align-items: center; justify-content: center;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal-box {
+      background: #FFFFFF;
+      border-radius: 16px;
+      width: 90%; max-width: 440px;
+      padding: 24px;
+      box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
+      animation: modal-pop 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes modal-pop {
+      0% { transform: scale(0.95); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    .modal-header h3 { font-size: 18px; font-weight: 700; color: var(--primary); }
+    .modal-close { background: none; border: none; font-size: 22px; cursor: pointer; color: var(--text-muted); line-height: 1; }
+
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+    .form-group input[type="text"], .form-group select {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--border);
+      border-radius: 8px; font-size: 14px; font-family: inherit; outline: none; transition: border 0.15s;
+    }
+    .form-group input[type="text"]:focus, .form-group select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+    .checkbox-label { display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 13.5px; font-weight: 500; user-select: none; }
+    .checkbox-label input { width: 17px; height: 17px; accent-color: #F59E0B; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 24px; }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 24px; right: 24px;
+      background: #1E293B; color: #FFFFFF;
+      padding: 12px 20px; border-radius: 8px;
+      box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+      font-size: 13.5px; font-weight: 500; z-index: 2000;
+      opacity: 0; transform: translateY(10px); transition: all 0.25s; pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media print {
+      body { padding: 0; background: #FFFFFF; }
+      .top-bar, .tab-bar, .status-banner, .modal-overlay, .toast { display: none !important; }
+      .map-frame { border: none; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Bar -->
+    <div class="top-bar">
+      <div class="title-group">
+        <h1>
+          <span>🏫 2026학년도 모덕초등학교 교실 배치도</span>
+        </h1>
+        <p>부산 모덕초등학교 | 정면 본관 뷰 & 가로 회전 동관 뷰 & 실시간 에디터</p>
+      </div>
+
+      <div class="controls-group">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+          <input type="text" id="searchInput" placeholder="교실 검색 (예: 6-1, 도서실)..." oninput="doSearch()">
+        </div>
+
+        <!-- Direct Edit Button -->
+        <button class="btn btn-edit" id="editToggleBtn" onclick="toggleEditMode()">
+          <span id="editIcon">✏️</span>
+          <span id="editText">직접 수정 모드 ON</span>
+        </button>
+
+        <!-- Font Size Scale Controls -->
+        <div class="font-scale-group">
+          <span class="font-scale-title">🔤 글자 크기</span>
+          <button class="btn-scale" onclick="changeFontScale(-0.1)" title="글자 작게">➖</button>
+          <span class="scale-badge" id="fontScaleDisplay">100%</span>
+          <button class="btn-scale" onclick="changeFontScale(0.1)" title="글자 크게">➕</button>
+          <button class="btn-scale-reset" onclick="resetFontScale()" title="기본 크기로 복원">기본</button>
+        </div>
+
+        <!-- Save PNG -->
+        <button class="btn btn-primary" onclick="exportCurrentMapPng()">
+          📥 이미지(PNG) 저장
+        </button>
+
+        <!-- Print -->
+        <button class="btn btn-secondary" onclick="window.print()">
+          🖨️ 인쇄
+        </button>
+
+        <!-- Reset -->
+        <button class="btn btn-reset" onclick="resetCurrentTab()">
+          🔄 초기화
+        </button>
+
+        <!-- HWP Link -->
+        <a class="btn btn-secondary" id="hwpDownloadBtn" href="2026학년도 교실 배치도(그래픽형).hwp" download="2026학년도 교실 배치도(그래픽형).hwp">
+          📄 한글(HWP) 파일
+        </a>
+      </div>
+    </div>
+
+    <!-- Tab Selector -->
+    <div class="tab-bar">
+      <button class="tab-btn active" id="tabBtn_total" onclick="switchTab('total')">
+        🏫 종합 배치도 (전체 캠퍼스)
+        <span class="tab-badge">전체</span>
+      </button>
+      <button class="tab-btn" id="tabBtn_main" onclick="switchTab('main')">
+        🏢 본관 교실 배치도 (정면 뷰)
+        <span class="tab-badge">1~4층 일반교실</span>
+      </button>
+      <button class="tab-btn" id="tabBtn_east" onclick="switchTab('east')">
+        🏛️ 동관 교실 배치도 (가로 90도 회전 뷰)
+        <span class="tab-badge">5학년/유치원/특별실</span>
+      </button>
+    </div>
+
+    <!-- Status Banner for Edit Mode -->
+    <div class="status-banner" id="statusBanner">
+      <span>✏️ <strong>수정 모드가 켜져 있습니다.</strong> 변경할 교실 칸을 마우스로 클릭하면 교실명과 색상을 자유롭게 변경할 수 있습니다.</span>
+      <button class="btn btn-secondary" style="padding: 4px 10px; font-size: 12px;" onclick="toggleEditMode()">수정 완료 (종료)</button>
+    </div>
+
+    <!-- Map View Frame -->
+    <div class="map-frame" id="mapFrame">
+      <svg id="currentSvg" class="map-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 1188">
+        <defs>
+          <style>
+            @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+            text { font-family: Pretendard, 'Malgun Gothic', sans-serif; }
+          </style>
+        </defs>
+        <rect width="1680" height="1188" fill="#F8FAFC" />
+        <g id="svgHeaderContainer"></g>
+        <g id="svgBadgesContainer"></g>
+        <g id="svgCellsContainer"></g>
+        <g id="svgFooterContainer"></g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Edit Modal -->
+  <div class="modal-overlay" id="editModal" onclick="handleOverlayClick(event)">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modalTitle">교실 정보 수정</h3>
+        <button class="modal-close" onclick="closeModal()">&times;</button>
+      </div>
+
+      <div class="form-group">
+        <label for="cellTextInput">교실 명칭 / 실명</label>
+        <input type="text" id="cellTextInput" placeholder="예: 6-1, 컴퓨터 1실, 도서실">
+      </div>
+
+      <div class="form-group">
+        <label for="cellThemeSelect">구역 / 색상 테마</label>
+        <select id="cellThemeSelect">
+          <option value="grade6">6학년 (스카이블루)</option>
+          <option value="grade5">5학년 (민트 틸)</option>
+          <option value="grade4">4학년 (라벤더 퍼플)</option>
+          <option value="grade3">3학년 (앰버 오렌지)</option>
+          <option value="grade2">2학년 (코랄 로즈)</option>
+          <option value="grade1">1학년 (스프링 그린)</option>
+          <option value="kinder">유치원 (버터 옐로우)</option>
+          <option value="special">특별실 (소프트 퍼플)</option>
+          <option value="admin">관리/행정실 (슬레이트 그레이)</option>
+          <option value="care">돌봄/지원실 (소프트 핑크)</option>
+          <option value="research">연구실 (뉴트럴 그레이)</option>
+          <option value="facility">부속시설/화장실 (시안 블루)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="checkbox-label">
+          <input type="checkbox" id="smartCheck">
+          <span>⭐ 디지털 스마트 단말기 설치실 (★ 배지 부착)</span>
+        </label>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn btn-secondary" onclick="closeModal()">취소</button>
+        <button class="btn btn-primary" onclick="saveCellEdit()">저장 및 적용</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastMessage">알림 내용</div>
+  <canvas id="exportCanvas" style="display:none;"></canvas>
+
+  <script>
+    // Raw initial cell records
+    const DEFAULT_TOTAL = [
+  {
+    "id": "cell_0",
+    "row": 0,
+    "col": 0,
+    "x": 22.0,
+    "y": 86.0,
+    "w": 31.3,
+    "h": 966.5,
+    "text": "인도",
+    "orig_text": "인 도",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 11.1,
+    "special_type": "",
+    "editable": false
+  },
+  {
+    "id": "cell_1",
+    "row": 0,
+    "col": 1,
+    "x": 53.3,
+    "y": 86.0,
+    "w": 376.3,
+    "h": 15.4,
+    "text": "",
+    "orig_text": "",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 9.0,
+    "special_type": "",
+    "editable": false
+  },
+  {
+    "id": "cell_2",
+    "row": 0,
+    "col": 11,
+    "x": 429.6,
+    "y": 86.0,
+    "w": 728.6,
+    "h": 15.4,
+    "text": "",
+    "orig_text": "",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 9.0,
+    "special_type": "",
+    "editable": false
+  },
+  {
+    "id": "cell_3",
+    "row": 0,
+    "col": 27,
+    "x": 1158.2,
+    "y": 86.0,
+    "w": 494.6,
+    "h": 15.4,
+    "text": "",
+    "orig_text": "",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 9.0,
+    "special_type": "",
+    "editable": false
+  },
+  {
+    "id": "cell_4",
+    "row": 0,
+    "col": 40,
+    "x": 1652.8,
+    "y": 86.0,
+    "w": 5.2,
+    "h": 1025.9,
+    "text": "",
+    "orig_text": "",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 8,
+    "special_type": "",
+    "editable": false
+  },
+  {
+    "id": "cell_5",
+    "row": 1,
+    "col": 1,
+    "x": 53.3,
+    "y": 101.4,
+    "w": 524.1,
+    "h": 33.7,
+    "text": "",
+    "orig_text": "",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": false
+  },
+  {
+    "id": "cell_7",
+    "row": 1,
+    "col": 32,
+    "x": 1263.9,
+    "y": 101.4,
+    "w": 388.9,
+    "h": 15.4,
+    "text": "",
+    "orig_text": "",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 9.0,
+    "special_type": "",
+    "editable": false
+  },
+  {
+    "id": "cell_8",
+    "row": 2,
+    "col": 32,
+    "x": 1263.9,
+    "y": 116.8,
+    "w": 388.9,
+    "h": 36.6,
+    "text": "담장밖 언덕",
+    "orig_text": "담장밖 언덕",
+    "category": "outdoor",
+    "bg": "#F0FDF4",
+    "border": "#BBF7D0",
+    "color": "#15803D",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": false
+  },
+  {
+    "id": "cell_9",
+    "row": 3,
+    "col": 1,
+    "x": 53.3,
+    "y": 135.1,
+    "w": 524.1,
+    "h": 36.6,
+    "text": "담장밖 언덕",
+    "orig_text": "담장밖 언덕",
+    "category": "outdoor",
+    "bg": "#F0FDF4",
+    "border": "#BBF7D0",
+    "color": "#15803D",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": false
+  },
+  {
+    "id": "cell_10",
+    "row": 4,
+    "col": 32,
+    "x": 1263.9,
+    "y": 153.4,
+    "w": 388.9,
+    "h": 33.7,
+    "text": "",
+    "orig_text": "",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": false
+  },
+  {
+    "id": "cell_11",
+    "row": 5,
+    "col": 1,
+    "x": 53.3,
+    "y": 171.7,
+    "w": 524.1,
+    "h": 15.4,
+    "text": "",
+    "orig_text": "",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 9.0,
+    "special_type": "",
+    "editable": false
+  },
+  {
+    "id": "cell_12",
+    "row": 6,
+    "col": 1,
+    "x": 53.3,
+    "y": 187.1,
+    "w": 1599.4,
+    "h": 19.7,
+    "text": "뒷뜰",
+    "orig_text": "뒷    뜰",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 13.1,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_13",
+    "row": 7,
+    "col": 1,
+    "x": 53.3,
+    "y": 206.8,
+    "w": 36.9,
+    "h": 182.1,
+    "text": "",
+    "orig_text": "",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": false
+  },
+  {
+    "id": "cell_14",
+    "row": 7,
+    "col": 2,
+    "x": 90.3,
+    "y": 206.8,
+    "w": 618.0,
+    "h": 19.7,
+    "text": "",
+    "orig_text": "",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 13.1,
+    "special_type": "",
+    "editable": false
+  },
+  {
+    "id": "cell_15",
+    "row": 7,
+    "col": 17,
+    "x": 708.3,
+    "y": 206.8,
+    "w": 46.6,
+    "h": 163.8,
+    "text": "EV",
+    "orig_text": "엘 리 베 이 트",
+    "category": "facility",
+    "bg": "#F1F5F9",
+    "border": "#CBD5E1",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_16",
+    "row": 7,
+    "col": 18,
+    "x": 754.8,
+    "y": 206.8,
+    "w": 110.8,
+    "h": 38.0,
+    "text": "6년 연구실",
+    "orig_text": "6년연구실",
+    "category": "research",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_17",
+    "row": 7,
+    "col": 21,
+    "x": 865.7,
+    "y": 206.8,
+    "w": 77.7,
+    "h": 38.0,
+    "text": "옥상계단",
+    "orig_text": "옥상계단",
+    "category": "facility",
+    "bg": "#F1F5F9",
+    "border": "#CBD5E1",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.0,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_18",
+    "row": 7,
+    "col": 22,
+    "x": 943.3,
+    "y": 206.8,
+    "w": 93.1,
+    "h": 38.0,
+    "text": "문서고",
+    "orig_text": "문서고",
+    "category": "admin",
+    "bg": "#F1F5F9",
+    "border": "#CBD5E1",
+    "color": "#1E293B",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_19",
+    "row": 7,
+    "col": 24,
+    "x": 1036.5,
+    "y": 206.8,
+    "w": 556.0,
+    "h": 116.7,
+    "text": "뒷뜰",
+    "orig_text": "뒷     뜰 ★표시: 디지털교과서 적용 smart 단말 설치실",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_20",
+    "row": 7,
+    "col": 39,
+    "x": 1592.5,
+    "y": 206.8,
+    "w": 60.3,
+    "h": 163.8,
+    "text": "양궁장 🎯",
+    "orig_text": "양 궁 장",
+    "category": "sports",
+    "bg": "#F0FDF4",
+    "border": "#86EFAC",
+    "color": "#166534",
+    "smart": false,
+    "bold": true,
+    "font_size": 11.2,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_21",
+    "row": 8,
+    "col": 2,
+    "x": 90.3,
+    "y": 226.5,
+    "w": 34.2,
+    "h": 144.1,
+    "text": "",
+    "orig_text": "",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": false
+  },
+  {
+    "id": "cell_22",
+    "row": 8,
+    "col": 3,
+    "x": 124.4,
+    "y": 226.5,
+    "w": 12.9,
+    "h": 36.6,
+    "text": "",
+    "orig_text": "",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 8,
+    "special_type": "",
+    "editable": false
+  },
+  {
+    "id": "cell_23",
+    "row": 8,
+    "col": 4,
+    "x": 137.3,
+    "y": 226.5,
+    "w": 72.7,
+    "h": 36.6,
+    "text": "동력실",
+    "orig_text": "동력실",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_24",
+    "row": 8,
+    "col": 5,
+    "x": 210.0,
+    "y": 226.5,
+    "w": 108.4,
+    "h": 36.6,
+    "text": "",
+    "orig_text": "",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": false
+  },
+  {
+    "id": "cell_25",
+    "row": 8,
+    "col": 9,
+    "x": 318.4,
+    "y": 226.5,
+    "w": 84.2,
+    "h": 36.6,
+    "text": "창고",
+    "orig_text": "창고",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_26",
+    "row": 8,
+    "col": 10,
+    "x": 402.5,
+    "y": 226.5,
+    "w": 64.0,
+    "h": 36.6,
+    "text": "창고",
+    "orig_text": "창고",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_27",
+    "row": 8,
+    "col": 12,
+    "x": 466.6,
+    "y": 226.5,
+    "w": 73.9,
+    "h": 36.6,
+    "text": "창고",
+    "orig_text": "창고",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_28",
+    "row": 8,
+    "col": 14,
+    "x": 540.5,
+    "y": 226.5,
+    "w": 167.8,
+    "h": 36.6,
+    "text": "",
+    "orig_text": "",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": false
+  },
+  {
+    "id": "cell_29",
+    "row": 9,
+    "col": 18,
+    "x": 754.8,
+    "y": 244.8,
+    "w": 110.8,
+    "h": 36.6,
+    "text": "3년 연구실",
+    "orig_text": "3년연구실",
+    "category": "research",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_30",
+    "row": 9,
+    "col": 21,
+    "x": 865.7,
+    "y": 244.8,
+    "w": 77.7,
+    "h": 78.7,
+    "text": "",
+    "orig_text": "",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": false
+  },
+  {
+    "id": "cell_31",
+    "row": 9,
+    "col": 22,
+    "x": 943.3,
+    "y": 244.8,
+    "w": 93.1,
+    "h": 36.6,
+    "text": "4년 연구실",
+    "orig_text": "4년연구실",
+    "category": "research",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 16.4,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_32",
+    "row": 10,
+    "col": 3,
+    "x": 124.4,
+    "y": 263.1,
+    "w": 583.8,
+    "h": 107.5,
+    "text": "",
+    "orig_text": "",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": false
+  },
+  {
+    "id": "cell_33",
+    "row": 11,
+    "col": 18,
+    "x": 754.8,
+    "y": 281.4,
+    "w": 110.8,
+    "h": 42.1,
+    "text": "1년 연구실\n(역사관)",
+    "orig_text": "(역사관) 1년연구실",
+    "category": "research",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": false,
+    "font_size": 13.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_34",
+    "row": 11,
+    "col": 22,
+    "x": 943.3,
+    "y": 281.4,
+    "w": 93.1,
+    "h": 42.1,
+    "text": "인쇄실",
+    "orig_text": "인쇄실",
+    "category": "admin",
+    "bg": "#F1F5F9",
+    "border": "#CBD5E1",
+    "color": "#1E293B",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_35",
+    "row": 12,
+    "col": 18,
+    "x": 754.8,
+    "y": 323.4,
+    "w": 110.8,
+    "h": 17.9,
+    "text": "급탕실",
+    "orig_text": "급탕실",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 11.3,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_36",
+    "row": 12,
+    "col": 21,
+    "x": 865.7,
+    "y": 323.4,
+    "w": 77.7,
+    "h": 47.2,
+    "text": "뒷문 통로",
+    "orig_text": "뒷문 통로",
+    "category": "facility",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#64748B",
+    "smart": false,
+    "bold": true,
+    "font_size": 15.0,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_37",
+    "row": 12,
+    "col": 22,
+    "x": 943.3,
+    "y": 323.4,
+    "w": 93.1,
+    "h": 47.2,
+    "text": "화장실",
+    "orig_text": "직원 화장실",
+    "category": "facility",
+    "bg": "#ECFEFF",
+    "border": "#A5F3FC",
+    "color": "#0E7490",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_38",
+    "row": 12,
+    "col": 24,
+    "x": 1036.5,
+    "y": 323.4,
+    "w": 84.8,
+    "h": 47.2,
+    "text": "분리수거장",
+    "orig_text": "분리수거장",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 15.1,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_39",
+    "row": 12,
+    "col": 26,
+    "x": 1121.3,
+    "y": 323.4,
+    "w": 100.3,
+    "h": 47.2,
+    "text": "다목적실",
+    "orig_text": "다목적실",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_40",
+    "row": 12,
+    "col": 30,
+    "x": 1221.6,
+    "y": 323.4,
+    "w": 370.9,
+    "h": 47.2,
+    "text": "",
+    "orig_text": "",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": false
+  },
+  {
+    "id": "cell_41",
+    "row": 13,
+    "col": 18,
+    "x": 754.8,
+    "y": 341.4,
+    "w": 110.8,
+    "h": 29.3,
+    "text": "숙직실",
+    "orig_text": "숙직실",
+    "category": "admin",
+    "bg": "#F1F5F9",
+    "border": "#CBD5E1",
+    "color": "#1E293B",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_42",
+    "row": 14,
+    "col": 2,
+    "x": 90.3,
+    "y": 370.6,
+    "w": 34.2,
+    "h": 149.5,
+    "text": "",
+    "orig_text": "",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": false
+  },
+  {
+    "id": "cell_43",
+    "row": 14,
+    "col": 3,
+    "x": 124.4,
+    "y": 370.6,
+    "w": 85.6,
+    "h": 36.6,
+    "text": "화장실",
+    "orig_text": "화장실",
+    "category": "facility",
+    "bg": "#ECFEFF",
+    "border": "#A5F3FC",
+    "color": "#0E7490",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_44",
+    "row": 14,
+    "col": 5,
+    "x": 210.0,
+    "y": 370.6,
+    "w": 81.3,
+    "h": 36.6,
+    "text": "계단",
+    "orig_text": "계단",
+    "category": "facility",
+    "bg": "#F1F5F9",
+    "border": "#CBD5E1",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_45",
+    "row": 14,
+    "col": 8,
+    "x": 291.3,
+    "y": 370.6,
+    "w": 111.3,
+    "h": 36.6,
+    "text": "6-1",
+    "orig_text": "6-1",
+    "category": "grade6",
+    "bg": "#E3F2FD",
+    "border": "#90CAF9",
+    "color": "#0D47A1",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_46",
+    "row": 14,
+    "col": 10,
+    "x": 402.5,
+    "y": 370.6,
+    "w": 101.0,
+    "h": 36.6,
+    "text": "6-2",
+    "orig_text": "6-2",
+    "category": "grade6",
+    "bg": "#E3F2FD",
+    "border": "#90CAF9",
+    "color": "#0D47A1",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_47",
+    "row": 14,
+    "col": 13,
+    "x": 503.5,
+    "y": 370.6,
+    "w": 110.8,
+    "h": 36.6,
+    "text": "6-3",
+    "orig_text": "6-3",
+    "category": "grade6",
+    "bg": "#E3F2FD",
+    "border": "#90CAF9",
+    "color": "#0D47A1",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_48",
+    "row": 14,
+    "col": 16,
+    "x": 614.4,
+    "y": 370.6,
+    "w": 93.9,
+    "h": 36.6,
+    "text": "6-4",
+    "orig_text": "6-4",
+    "category": "grade6",
+    "bg": "#E3F2FD",
+    "border": "#90CAF9",
+    "color": "#0D47A1",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_49",
+    "row": 14,
+    "col": 17,
+    "x": 708.3,
+    "y": 370.6,
+    "w": 120.5,
+    "h": 36.6,
+    "text": "6-5",
+    "orig_text": "6-5",
+    "category": "grade6",
+    "bg": "#E3F2FD",
+    "border": "#90CAF9",
+    "color": "#0D47A1",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_50",
+    "row": 14,
+    "col": 20,
+    "x": 828.7,
+    "y": 370.6,
+    "w": 114.6,
+    "h": 36.6,
+    "text": "4층 계단",
+    "orig_text": "4층 계단",
+    "category": "facility",
+    "bg": "#F1F5F9",
+    "border": "#CBD5E1",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_51",
+    "row": 14,
+    "col": 22,
+    "x": 943.3,
+    "y": 370.6,
+    "w": 93.1,
+    "h": 36.6,
+    "text": "4-1",
+    "orig_text": "4-1",
+    "category": "grade4",
+    "bg": "#EDE7F6",
+    "border": "#B39DDB",
+    "color": "#4A148C",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_52",
+    "row": 14,
+    "col": 24,
+    "x": 1036.5,
+    "y": 370.6,
+    "w": 84.8,
+    "h": 36.6,
+    "text": "4-2",
+    "orig_text": "4-2",
+    "category": "grade4",
+    "bg": "#EDE7F6",
+    "border": "#B39DDB",
+    "color": "#4A148C",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_53",
+    "row": 14,
+    "col": 26,
+    "x": 1121.3,
+    "y": 370.6,
+    "w": 79.2,
+    "h": 36.6,
+    "text": "4-3",
+    "orig_text": "4-3",
+    "category": "grade4",
+    "bg": "#EDE7F6",
+    "border": "#B39DDB",
+    "color": "#4A148C",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_54",
+    "row": 14,
+    "col": 29,
+    "x": 1200.5,
+    "y": 370.6,
+    "w": 84.5,
+    "h": 36.6,
+    "text": "4-4",
+    "orig_text": "4-4",
+    "category": "grade4",
+    "bg": "#EDE7F6",
+    "border": "#B39DDB",
+    "color": "#4A148C",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_55",
+    "row": 14,
+    "col": 33,
+    "x": 1285.0,
+    "y": 370.6,
+    "w": 49.2,
+    "h": 36.6,
+    "text": "복도",
+    "orig_text": "복도",
+    "category": "facility",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#64748B",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_56",
+    "row": 14,
+    "col": 34,
+    "x": 1334.2,
+    "y": 370.6,
+    "w": 64.4,
+    "h": 76.3,
+    "text": "화장실",
+    "orig_text": "화장실",
+    "category": "facility",
+    "bg": "#ECFEFF",
+    "border": "#A5F3FC",
+    "color": "#0E7490",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_57",
+    "row": 14,
+    "col": 35,
+    "x": 1398.6,
+    "y": 370.6,
+    "w": 59.9,
+    "h": 76.3,
+    "text": "화장실",
+    "orig_text": "화장실",
+    "category": "facility",
+    "bg": "#ECFEFF",
+    "border": "#A5F3FC",
+    "color": "#0E7490",
+    "smart": false,
+    "bold": true,
+    "font_size": 16.7,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_58",
+    "row": 14,
+    "col": 37,
+    "x": 1458.5,
+    "y": 370.6,
+    "w": 65.9,
+    "h": 76.3,
+    "text": "화장실",
+    "orig_text": "화장실",
+    "category": "facility",
+    "bg": "#ECFEFF",
+    "border": "#A5F3FC",
+    "color": "#0E7490",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_59",
+    "row": 14,
+    "col": 38,
+    "x": 1524.4,
+    "y": 370.6,
+    "w": 68.1,
+    "h": 94.6,
+    "text": "",
+    "orig_text": "",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": false
+  },
+  {
+    "id": "cell_60",
+    "row": 14,
+    "col": 39,
+    "x": 1592.5,
+    "y": 370.6,
+    "w": 60.3,
+    "h": 681.9,
+    "text": "양궁\n표적지",
+    "orig_text": "양 궁 표 적 지",
+    "category": "sports",
+    "bg": "#F0FDF4",
+    "border": "#86EFAC",
+    "color": "#166534",
+    "smart": false,
+    "bold": true,
+    "font_size": 13.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_61",
+    "row": 15,
+    "col": 1,
+    "x": 53.3,
+    "y": 388.9,
+    "w": 36.9,
+    "h": 663.6,
+    "text": "담장 밖 언 덕",
+    "orig_text": "담장 밖 언 덕",
+    "category": "outdoor",
+    "bg": "#F0FDF4",
+    "border": "#BBF7D0",
+    "color": "#15803D",
+    "smart": false,
+    "bold": true,
+    "font_size": 8,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_62",
+    "row": 16,
+    "col": 3,
+    "x": 124.4,
+    "y": 407.2,
+    "w": 85.6,
+    "h": 39.7,
+    "text": "화장실",
+    "orig_text": "화장실",
+    "category": "facility",
+    "bg": "#ECFEFF",
+    "border": "#A5F3FC",
+    "color": "#0E7490",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_63",
+    "row": 16,
+    "col": 5,
+    "x": 210.0,
+    "y": 407.2,
+    "w": 81.3,
+    "h": 39.7,
+    "text": "계단",
+    "orig_text": "계단",
+    "category": "facility",
+    "bg": "#F1F5F9",
+    "border": "#CBD5E1",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_64",
+    "row": 16,
+    "col": 8,
+    "x": 291.3,
+    "y": 407.2,
+    "w": 111.3,
+    "h": 39.7,
+    "text": "3-1",
+    "orig_text": "3-1",
+    "category": "grade3",
+    "bg": "#FFF3E0",
+    "border": "#FFB74D",
+    "color": "#E65100",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_65",
+    "row": 16,
+    "col": 10,
+    "x": 402.5,
+    "y": 407.2,
+    "w": 101.0,
+    "h": 39.7,
+    "text": "3-2",
+    "orig_text": "3-2",
+    "category": "grade3",
+    "bg": "#FFF3E0",
+    "border": "#FFB74D",
+    "color": "#E65100",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_66",
+    "row": 16,
+    "col": 13,
+    "x": 503.5,
+    "y": 407.2,
+    "w": 110.8,
+    "h": 39.7,
+    "text": "3-3",
+    "orig_text": "3-3",
+    "category": "grade3",
+    "bg": "#FFF3E0",
+    "border": "#FFB74D",
+    "color": "#E65100",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_67",
+    "row": 16,
+    "col": 16,
+    "x": 614.4,
+    "y": 407.2,
+    "w": 93.9,
+    "h": 39.7,
+    "text": "3-4",
+    "orig_text": "3-4",
+    "category": "grade3",
+    "bg": "#FFF3E0",
+    "border": "#FFB74D",
+    "color": "#E65100",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_68",
+    "row": 16,
+    "col": 17,
+    "x": 708.3,
+    "y": 407.2,
+    "w": 120.5,
+    "h": 39.7,
+    "text": "교육복지실",
+    "orig_text": "교육 복지실",
+    "category": "care",
+    "bg": "#FFF1F2",
+    "border": "#FECDD3",
+    "color": "#9F1239",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_69",
+    "row": 16,
+    "col": 20,
+    "x": 828.7,
+    "y": 407.2,
+    "w": 114.6,
+    "h": 39.7,
+    "text": "3층 계단",
+    "orig_text": "3층 계단",
+    "category": "facility",
+    "bg": "#F1F5F9",
+    "border": "#CBD5E1",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_70",
+    "row": 16,
+    "col": 22,
+    "x": 943.3,
+    "y": 407.2,
+    "w": 93.1,
+    "h": 39.7,
+    "text": "2-1",
+    "orig_text": "2-1",
+    "category": "grade2",
+    "bg": "#FCE4EC",
+    "border": "#F48FB1",
+    "color": "#AD1457",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_71",
+    "row": 16,
+    "col": 24,
+    "x": 1036.5,
+    "y": 407.2,
+    "w": 84.8,
+    "h": 39.7,
+    "text": "2-2",
+    "orig_text": "2-2",
+    "category": "grade2",
+    "bg": "#FCE4EC",
+    "border": "#F48FB1",
+    "color": "#AD1457",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_72",
+    "row": 16,
+    "col": 26,
+    "x": 1121.3,
+    "y": 407.2,
+    "w": 79.2,
+    "h": 39.7,
+    "text": "2-3",
+    "orig_text": "2-3",
+    "category": "grade2",
+    "bg": "#FCE4EC",
+    "border": "#F48FB1",
+    "color": "#AD1457",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_73",
+    "row": 16,
+    "col": 29,
+    "x": 1200.5,
+    "y": 407.2,
+    "w": 84.5,
+    "h": 39.7,
+    "text": "방과후지원실",
+    "orig_text": "방과후 지원실",
+    "category": "care",
+    "bg": "#FFF1F2",
+    "border": "#FECDD3",
+    "color": "#9F1239",
+    "smart": false,
+    "bold": true,
+    "font_size": 12.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_74",
+    "row": 16,
+    "col": 33,
+    "x": 1285.0,
+    "y": 407.2,
+    "w": 49.2,
+    "h": 58.0,
+    "text": "복도",
+    "orig_text": "복도",
+    "category": "facility",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#64748B",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_75",
+    "row": 17,
+    "col": 3,
+    "x": 124.4,
+    "y": 446.9,
+    "w": 85.6,
+    "h": 36.6,
+    "text": "화장실",
+    "orig_text": "화장실",
+    "category": "facility",
+    "bg": "#ECFEFF",
+    "border": "#A5F3FC",
+    "color": "#0E7490",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_76",
+    "row": 17,
+    "col": 5,
+    "x": 210.0,
+    "y": 446.9,
+    "w": 81.3,
+    "h": 36.6,
+    "text": "계단",
+    "orig_text": "계단",
+    "category": "facility",
+    "bg": "#F1F5F9",
+    "border": "#CBD5E1",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_77",
+    "row": 17,
+    "col": 8,
+    "x": 291.3,
+    "y": 446.9,
+    "w": 111.3,
+    "h": 36.6,
+    "text": "1-1",
+    "orig_text": "1-1",
+    "category": "grade1",
+    "bg": "#E8F5E9",
+    "border": "#A5D6A7",
+    "color": "#1B5E20",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_78",
+    "row": 17,
+    "col": 10,
+    "x": 402.5,
+    "y": 446.9,
+    "w": 101.0,
+    "h": 36.6,
+    "text": "1-2",
+    "orig_text": "1-2",
+    "category": "grade1",
+    "bg": "#E8F5E9",
+    "border": "#A5D6A7",
+    "color": "#1B5E20",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_79",
+    "row": 17,
+    "col": 13,
+    "x": 503.5,
+    "y": 446.9,
+    "w": 110.8,
+    "h": 36.6,
+    "text": "1-3",
+    "orig_text": "1-3",
+    "category": "grade1",
+    "bg": "#E8F5E9",
+    "border": "#A5D6A7",
+    "color": "#1B5E20",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_80",
+    "row": 17,
+    "col": 16,
+    "x": 614.4,
+    "y": 446.9,
+    "w": 93.9,
+    "h": 36.6,
+    "text": "학부모상담실",
+    "orig_text": "학부모 상담실",
+    "category": "care",
+    "bg": "#FFF1F2",
+    "border": "#FECDD3",
+    "color": "#9F1239",
+    "smart": false,
+    "bold": true,
+    "font_size": 14.1,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_81",
+    "row": 17,
+    "col": 17,
+    "x": 708.3,
+    "y": 446.9,
+    "w": 120.5,
+    "h": 36.6,
+    "text": "모덕쉼터",
+    "orig_text": "모덕쉼터",
+    "category": "care",
+    "bg": "#FFF1F2",
+    "border": "#FECDD3",
+    "color": "#9F1239",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_82",
+    "row": 17,
+    "col": 20,
+    "x": 828.7,
+    "y": 446.9,
+    "w": 114.6,
+    "h": 36.6,
+    "text": "2층 계단",
+    "orig_text": "2층 계단",
+    "category": "facility",
+    "bg": "#F1F5F9",
+    "border": "#CBD5E1",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_83",
+    "row": 17,
+    "col": 22,
+    "x": 943.3,
+    "y": 446.9,
+    "w": 67.9,
+    "h": 36.6,
+    "text": "교무실",
+    "orig_text": "교무실",
+    "category": "admin",
+    "bg": "#F1F5F9",
+    "border": "#CBD5E1",
+    "color": "#1E293B",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_84",
+    "row": 17,
+    "col": 23,
+    "x": 1011.2,
+    "y": 446.9,
+    "w": 25.2,
+    "h": 36.6,
+    "text": "서버실",
+    "orig_text": "서 버 실",
+    "category": "admin",
+    "bg": "#F1F5F9",
+    "border": "#CBD5E1",
+    "color": "#1E293B",
+    "smart": false,
+    "bold": true,
+    "font_size": 8,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_85",
+    "row": 17,
+    "col": 24,
+    "x": 1036.5,
+    "y": 446.9,
+    "w": 84.8,
+    "h": 36.6,
+    "text": "보건실",
+    "orig_text": "보건실",
+    "category": "admin",
+    "bg": "#F1F5F9",
+    "border": "#CBD5E1",
+    "color": "#1E293B",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_86",
+    "row": 17,
+    "col": 26,
+    "x": 1121.3,
+    "y": 446.9,
+    "w": 79.2,
+    "h": 36.6,
+    "text": "돌봄 2실",
+    "orig_text": "돌봄2실",
+    "category": "care",
+    "bg": "#FFF1F2",
+    "border": "#FECDD3",
+    "color": "#9F1239",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.0,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_87",
+    "row": 17,
+    "col": 29,
+    "x": 1200.5,
+    "y": 446.9,
+    "w": 84.5,
+    "h": 36.6,
+    "text": "돌봄 1실",
+    "orig_text": "돌봄1실",
+    "category": "care",
+    "bg": "#FFF1F2",
+    "border": "#FECDD3",
+    "color": "#9F1239",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_88",
+    "row": 17,
+    "col": 34,
+    "x": 1334.2,
+    "y": 446.9,
+    "w": 64.4,
+    "h": 36.6,
+    "text": "2년 연구실",
+    "orig_text": "2년 연구실",
+    "category": "research",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 10.8,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_89",
+    "row": 17,
+    "col": 35,
+    "x": 1398.6,
+    "y": 446.9,
+    "w": 59.9,
+    "h": 112.7,
+    "text": "도서실",
+    "orig_text": "도서실 ★",
+    "category": "special",
+    "bg": "#EFF6FF",
+    "border": "#3B82F6",
+    "color": "#1E3A8A",
+    "smart": true,
+    "bold": true,
+    "font_size": 13.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_90",
+    "row": 17,
+    "col": 37,
+    "x": 1458.5,
+    "y": 446.9,
+    "w": 65.9,
+    "h": 54.9,
+    "text": "상담실",
+    "orig_text": "상담실",
+    "category": "care",
+    "bg": "#FFF1F2",
+    "border": "#FECDD3",
+    "color": "#9F1239",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_91",
+    "row": 18,
+    "col": 33,
+    "x": 1285.0,
+    "y": 465.2,
+    "w": 49.2,
+    "h": 94.4,
+    "text": "복도",
+    "orig_text": "복도",
+    "category": "facility",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#64748B",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_92",
+    "row": 18,
+    "col": 38,
+    "x": 1524.4,
+    "y": 465.2,
+    "w": 68.1,
+    "h": 36.6,
+    "text": "",
+    "orig_text": "",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": false
+  },
+  {
+    "id": "cell_93",
+    "row": 19,
+    "col": 3,
+    "x": 124.4,
+    "y": 483.5,
+    "w": 85.6,
+    "h": 36.6,
+    "text": "화장실",
+    "orig_text": "화장실",
+    "category": "facility",
+    "bg": "#ECFEFF",
+    "border": "#A5F3FC",
+    "color": "#0E7490",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_94",
+    "row": 19,
+    "col": 5,
+    "x": 210.0,
+    "y": 483.5,
+    "w": 81.3,
+    "h": 36.6,
+    "text": "현관",
+    "orig_text": "현관",
+    "category": "facility",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#64748B",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_95",
+    "row": 19,
+    "col": 8,
+    "x": 291.3,
+    "y": 483.5,
+    "w": 111.3,
+    "h": 36.6,
+    "text": "통합교육반 1",
+    "orig_text": "통합교육반 1",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 16.7,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_96",
+    "row": 19,
+    "col": 10,
+    "x": 402.5,
+    "y": 483.5,
+    "w": 101.0,
+    "h": 36.6,
+    "text": "전담실",
+    "orig_text": "전담실",
+    "category": "research",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_97",
+    "row": 19,
+    "col": 13,
+    "x": 503.5,
+    "y": 483.5,
+    "w": 110.8,
+    "h": 36.6,
+    "text": "교장실",
+    "orig_text": "교장실",
+    "category": "admin",
+    "bg": "#F1F5F9",
+    "border": "#CBD5E1",
+    "color": "#1E293B",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_98",
+    "row": 19,
+    "col": 16,
+    "x": 614.4,
+    "y": 483.5,
+    "w": 93.9,
+    "h": 36.6,
+    "text": "행정실",
+    "orig_text": "행정실",
+    "category": "admin",
+    "bg": "#F1F5F9",
+    "border": "#CBD5E1",
+    "color": "#1E293B",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_99",
+    "row": 19,
+    "col": 17,
+    "x": 708.3,
+    "y": 483.5,
+    "w": 235.1,
+    "h": 36.6,
+    "text": "중앙현관",
+    "orig_text": "중앙현관",
+    "category": "facility",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#64748B",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_100",
+    "row": 19,
+    "col": 22,
+    "x": 943.3,
+    "y": 483.5,
+    "w": 93.1,
+    "h": 36.6,
+    "text": "방송실",
+    "orig_text": "방송실",
+    "category": "admin",
+    "bg": "#F1F5F9",
+    "border": "#CBD5E1",
+    "color": "#1E293B",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_101",
+    "row": 19,
+    "col": 24,
+    "x": 1036.5,
+    "y": 483.5,
+    "w": 84.8,
+    "h": 36.6,
+    "text": "피아노실",
+    "orig_text": "피아노실",
+    "category": "special",
+    "bg": "#F5F3FF",
+    "border": "#C4B5FD",
+    "color": "#5B21B6",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_102",
+    "row": 19,
+    "col": 26,
+    "x": 1121.3,
+    "y": 483.5,
+    "w": 163.7,
+    "h": 76.1,
+    "text": "화단",
+    "orig_text": "화   단",
+    "category": "outdoor",
+    "bg": "#ECFDF5",
+    "border": "#A7F3D0",
+    "color": "#047857",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "garden",
+    "editable": false
+  },
+  {
+    "id": "cell_103",
+    "row": 19,
+    "col": 34,
+    "x": 1334.2,
+    "y": 483.5,
+    "w": 64.4,
+    "h": 76.1,
+    "text": "컴퓨터 2실",
+    "orig_text": "컴퓨터  2실 ★",
+    "category": "special",
+    "bg": "#EFF6FF",
+    "border": "#3B82F6",
+    "color": "#1E3A8A",
+    "smart": true,
+    "bold": true,
+    "font_size": 8.9,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_104",
+    "row": 20,
+    "col": 37,
+    "x": 1458.5,
+    "y": 501.8,
+    "w": 65.9,
+    "h": 57.9,
+    "text": "통합교육반 2",
+    "orig_text": "통합 교육반 2",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 9.3,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_105",
+    "row": 20,
+    "col": 38,
+    "x": 1524.4,
+    "y": 501.8,
+    "w": 68.1,
+    "h": 57.9,
+    "text": "음악실",
+    "orig_text": "음악실",
+    "category": "special",
+    "bg": "#F5F3FF",
+    "border": "#C4B5FD",
+    "color": "#5B21B6",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_106",
+    "row": 21,
+    "col": 2,
+    "x": 90.3,
+    "y": 520.1,
+    "w": 119.7,
+    "h": 39.6,
+    "text": "",
+    "orig_text": "",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": false
+  },
+  {
+    "id": "cell_107",
+    "row": 21,
+    "col": 5,
+    "x": 210.0,
+    "y": 520.1,
+    "w": 81.3,
+    "h": 39.6,
+    "text": "현관앞",
+    "orig_text": "현관앞",
+    "category": "facility",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#64748B",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_108",
+    "row": 21,
+    "col": 8,
+    "x": 291.3,
+    "y": 520.1,
+    "w": 417.0,
+    "h": 39.6,
+    "text": "화단",
+    "orig_text": "화단",
+    "category": "outdoor",
+    "bg": "#ECFDF5",
+    "border": "#A7F3D0",
+    "color": "#047857",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "garden",
+    "editable": false
+  },
+  {
+    "id": "cell_109",
+    "row": 21,
+    "col": 17,
+    "x": 708.3,
+    "y": 520.1,
+    "w": 235.1,
+    "h": 39.6,
+    "text": "중앙현관 앞",
+    "orig_text": "중앙현관 앞",
+    "category": "facility",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#64748B",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_110",
+    "row": 21,
+    "col": 22,
+    "x": 943.3,
+    "y": 520.1,
+    "w": 177.9,
+    "h": 39.6,
+    "text": "화단",
+    "orig_text": "화단",
+    "category": "outdoor",
+    "bg": "#ECFDF5",
+    "border": "#A7F3D0",
+    "color": "#047857",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "garden",
+    "editable": false
+  },
+  {
+    "id": "cell_111",
+    "row": 22,
+    "col": 2,
+    "x": 90.3,
+    "y": 559.6,
+    "w": 47.0,
+    "h": 45.9,
+    "text": "보도",
+    "orig_text": "보도",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": false
+  },
+  {
+    "id": "cell_112",
+    "row": 22,
+    "col": 4,
+    "x": 137.3,
+    "y": 559.6,
+    "w": 571.0,
+    "h": 25.9,
+    "text": "화단 앞 보도",
+    "orig_text": "화단 앞  보도",
+    "category": "outdoor",
+    "bg": "#ECFDF5",
+    "border": "#A7F3D0",
+    "color": "#047857",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "garden",
+    "editable": true
+  },
+  {
+    "id": "cell_113",
+    "row": 22,
+    "col": 17,
+    "x": 708.3,
+    "y": 559.6,
+    "w": 235.1,
+    "h": 25.9,
+    "text": "계단",
+    "orig_text": "계 단",
+    "category": "facility",
+    "bg": "#F1F5F9",
+    "border": "#CBD5E1",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_114",
+    "row": 22,
+    "col": 22,
+    "x": 943.3,
+    "y": 559.6,
+    "w": 177.9,
+    "h": 25.9,
+    "text": "화단 앞 보도",
+    "orig_text": "화단 앞  보도",
+    "category": "outdoor",
+    "bg": "#ECFDF5",
+    "border": "#A7F3D0",
+    "color": "#047857",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "garden",
+    "editable": true
+  },
+  {
+    "id": "cell_115",
+    "row": 22,
+    "col": 26,
+    "x": 1121.3,
+    "y": 559.6,
+    "w": 163.7,
+    "h": 45.9,
+    "text": "계단",
+    "orig_text": "계  단",
+    "category": "facility",
+    "bg": "#F1F5F9",
+    "border": "#CBD5E1",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_116",
+    "row": 22,
+    "col": 33,
+    "x": 1285.0,
+    "y": 559.6,
+    "w": 49.2,
+    "h": 45.9,
+    "text": "현관앞",
+    "orig_text": "현관앞",
+    "category": "facility",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#64748B",
+    "smart": false,
+    "bold": true,
+    "font_size": 13.3,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_117",
+    "row": 22,
+    "col": 34,
+    "x": 1334.2,
+    "y": 559.6,
+    "w": 64.4,
+    "h": 45.9,
+    "text": "현관",
+    "orig_text": "현관",
+    "category": "facility",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#64748B",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_118",
+    "row": 22,
+    "col": 35,
+    "x": 1398.6,
+    "y": 559.6,
+    "w": 59.9,
+    "h": 45.9,
+    "text": "계단",
+    "orig_text": "계단",
+    "category": "facility",
+    "bg": "#F1F5F9",
+    "border": "#CBD5E1",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_119",
+    "row": 22,
+    "col": 37,
+    "x": 1458.5,
+    "y": 559.6,
+    "w": 65.9,
+    "h": 45.9,
+    "text": "계단",
+    "orig_text": "계단",
+    "category": "facility",
+    "bg": "#F1F5F9",
+    "border": "#CBD5E1",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_120",
+    "row": 22,
+    "col": 38,
+    "x": 1524.4,
+    "y": 559.6,
+    "w": 68.1,
+    "h": 45.9,
+    "text": "계단",
+    "orig_text": "계단",
+    "category": "facility",
+    "bg": "#F1F5F9",
+    "border": "#CBD5E1",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_121",
+    "row": 23,
+    "col": 4,
+    "x": 137.3,
+    "y": 585.5,
+    "w": 899.2,
+    "h": 20.0,
+    "text": "보도",
+    "orig_text": "보  도",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 13.4,
+    "special_type": "",
+    "editable": false
+  },
+  {
+    "id": "cell_122",
+    "row": 23,
+    "col": 24,
+    "x": 1036.5,
+    "y": 585.5,
+    "w": 84.8,
+    "h": 20.0,
+    "text": "급수대",
+    "orig_text": "급수대",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 13.4,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_123",
+    "row": 24,
+    "col": 2,
+    "x": 90.3,
+    "y": 605.5,
+    "w": 47.0,
+    "h": 255.0,
+    "text": "보도",
+    "orig_text": "보 도",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": false
+  },
+  {
+    "id": "cell_124",
+    "row": 24,
+    "col": 4,
+    "x": 137.3,
+    "y": 605.5,
+    "w": 936.1,
+    "h": 422.6,
+    "text": "운  동  장",
+    "orig_text": "운   동   장",
+    "category": "outdoor",
+    "bg": "#FFFBEB",
+    "border": "#FDE68A",
+    "color": "#92400E",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "playground",
+    "editable": false
+  },
+  {
+    "id": "cell_125",
+    "row": 24,
+    "col": 25,
+    "x": 1073.4,
+    "y": 605.5,
+    "w": 47.9,
+    "h": 122.6,
+    "text": "보도",
+    "orig_text": "보 도",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": false
+  },
+  {
+    "id": "cell_126",
+    "row": 24,
+    "col": 26,
+    "x": 1121.3,
+    "y": 605.5,
+    "w": 58.1,
+    "h": 122.6,
+    "text": "스탠드",
+    "orig_text": "스 탠 드",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 16.2,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_127",
+    "row": 24,
+    "col": 28,
+    "x": 1179.4,
+    "y": 605.5,
+    "w": 105.7,
+    "h": 122.6,
+    "text": "느티마당 🌳",
+    "orig_text": "느티 마당",
+    "category": "outdoor",
+    "bg": "#F0FDF4",
+    "border": "#BBF7D0",
+    "color": "#15803D",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.3,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_128",
+    "row": 24,
+    "col": 33,
+    "x": 1285.0,
+    "y": 605.5,
+    "w": 49.2,
+    "h": 205.2,
+    "text": "화단",
+    "orig_text": "화단",
+    "category": "outdoor",
+    "bg": "#ECFDF5",
+    "border": "#A7F3D0",
+    "color": "#047857",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "garden",
+    "editable": false
+  },
+  {
+    "id": "cell_129",
+    "row": 24,
+    "col": 34,
+    "x": 1334.2,
+    "y": 605.5,
+    "w": 64.4,
+    "h": 155.4,
+    "text": "식당",
+    "orig_text": "식 당",
+    "category": "facility",
+    "bg": "#FFFBEB",
+    "border": "#FDE68A",
+    "color": "#B45309",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_130",
+    "row": 24,
+    "col": 35,
+    "x": 1398.6,
+    "y": 605.5,
+    "w": 59.9,
+    "h": 53.6,
+    "text": "방과후 1실",
+    "orig_text": "방과후 1실",
+    "category": "care",
+    "bg": "#FFF1F2",
+    "border": "#FECDD3",
+    "color": "#9F1239",
+    "smart": false,
+    "bold": true,
+    "font_size": 10.0,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_131",
+    "row": 24,
+    "col": 37,
+    "x": 1458.5,
+    "y": 605.5,
+    "w": 65.9,
+    "h": 53.6,
+    "text": "영어1",
+    "orig_text": "영어1",
+    "category": "special",
+    "bg": "#F5F3FF",
+    "border": "#C4B5FD",
+    "color": "#5B21B6",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_132",
+    "row": 24,
+    "col": 38,
+    "x": 1524.4,
+    "y": 605.5,
+    "w": 68.1,
+    "h": 53.6,
+    "text": "방과후 3실",
+    "orig_text": "방과후 3실",
+    "category": "care",
+    "bg": "#FFF1F2",
+    "border": "#FECDD3",
+    "color": "#9F1239",
+    "smart": false,
+    "bold": true,
+    "font_size": 11.6,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_133",
+    "row": 25,
+    "col": 35,
+    "x": 1398.6,
+    "y": 659.2,
+    "w": 59.9,
+    "h": 50.7,
+    "text": "방과후 2실",
+    "orig_text": "방과후 2실",
+    "category": "care",
+    "bg": "#FFF1F2",
+    "border": "#FECDD3",
+    "color": "#9F1239",
+    "smart": false,
+    "bold": true,
+    "font_size": 10.0,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_134",
+    "row": 25,
+    "col": 37,
+    "x": 1458.5,
+    "y": 659.2,
+    "w": 65.9,
+    "h": 50.7,
+    "text": "영어2",
+    "orig_text": "영어2",
+    "category": "special",
+    "bg": "#F5F3FF",
+    "border": "#C4B5FD",
+    "color": "#5B21B6",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_135",
+    "row": 25,
+    "col": 38,
+    "x": 1524.4,
+    "y": 659.2,
+    "w": 68.1,
+    "h": 69.0,
+    "text": "과학실",
+    "orig_text": "과학실",
+    "category": "special",
+    "bg": "#F5F3FF",
+    "border": "#C4B5FD",
+    "color": "#5B21B6",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_136",
+    "row": 26,
+    "col": 35,
+    "x": 1398.6,
+    "y": 709.9,
+    "w": 59.9,
+    "h": 51.1,
+    "text": "돌봄 3실",
+    "orig_text": "돌봄 3실",
+    "category": "care",
+    "bg": "#FFF1F2",
+    "border": "#FECDD3",
+    "color": "#9F1239",
+    "smart": false,
+    "bold": true,
+    "font_size": 12.4,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_137",
+    "row": 26,
+    "col": 37,
+    "x": 1458.5,
+    "y": 709.9,
+    "w": 65.9,
+    "h": 51.1,
+    "text": "5-5",
+    "orig_text": "5-5",
+    "category": "grade5",
+    "bg": "#E0F2F1",
+    "border": "#80CBC4",
+    "color": "#004D40",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_138",
+    "row": 27,
+    "col": 25,
+    "x": 1073.4,
+    "y": 728.1,
+    "w": 47.9,
+    "h": 82.6,
+    "text": "체육창고",
+    "orig_text": "체육창고",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 9.7,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_139",
+    "row": 27,
+    "col": 26,
+    "x": 1121.3,
+    "y": 728.1,
+    "w": 58.1,
+    "h": 82.6,
+    "text": "조례대",
+    "orig_text": "조례대",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 16.2,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_140",
+    "row": 27,
+    "col": 28,
+    "x": 1179.4,
+    "y": 728.1,
+    "w": 63.4,
+    "h": 82.6,
+    "text": "계단",
+    "orig_text": "계단",
+    "category": "facility",
+    "bg": "#F1F5F9",
+    "border": "#CBD5E1",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_141",
+    "row": 27,
+    "col": 31,
+    "x": 1242.7,
+    "y": 728.1,
+    "w": 42.3,
+    "h": 82.6,
+    "text": "",
+    "orig_text": "",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": false
+  },
+  {
+    "id": "cell_142",
+    "row": 27,
+    "col": 38,
+    "x": 1524.4,
+    "y": 728.1,
+    "w": 68.1,
+    "h": 32.8,
+    "text": "준비실",
+    "orig_text": "준비실",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_143",
+    "row": 28,
+    "col": 34,
+    "x": 1334.2,
+    "y": 760.9,
+    "w": 64.4,
+    "h": 49.8,
+    "text": "",
+    "orig_text": "",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": false
+  },
+  {
+    "id": "cell_144",
+    "row": 28,
+    "col": 35,
+    "x": 1398.6,
+    "y": 760.9,
+    "w": 59.9,
+    "h": 49.8,
+    "text": "유치원 놀이실",
+    "orig_text": "(유) 놀이실",
+    "category": "kinder",
+    "bg": "#FFFDE7",
+    "border": "#FBC02D",
+    "color": "#D97706",
+    "smart": false,
+    "bold": true,
+    "font_size": 8,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_145",
+    "row": 28,
+    "col": 37,
+    "x": 1458.5,
+    "y": 760.9,
+    "w": 65.9,
+    "h": 49.8,
+    "text": "5-4",
+    "orig_text": "5-4",
+    "category": "grade5",
+    "bg": "#E0F2F1",
+    "border": "#80CBC4",
+    "color": "#004D40",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_146",
+    "row": 28,
+    "col": 38,
+    "x": 1524.4,
+    "y": 760.9,
+    "w": 68.1,
+    "h": 69.5,
+    "text": "창의융합실",
+    "orig_text": "창의 융합실",
+    "category": "special",
+    "bg": "#F5F3FF",
+    "border": "#C4B5FD",
+    "color": "#5B21B6",
+    "smart": false,
+    "bold": true,
+    "font_size": 11.8,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_147",
+    "row": 29,
+    "col": 25,
+    "x": 1073.4,
+    "y": 810.7,
+    "w": 47.9,
+    "h": 217.4,
+    "text": "보도",
+    "orig_text": "보 도",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": false
+  },
+  {
+    "id": "cell_148",
+    "row": 29,
+    "col": 26,
+    "x": 1121.3,
+    "y": 810.7,
+    "w": 58.1,
+    "h": 199.1,
+    "text": "스탠드",
+    "orig_text": "스 탠 드",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 16.2,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_149",
+    "row": 29,
+    "col": 28,
+    "x": 1179.4,
+    "y": 810.7,
+    "w": 105.7,
+    "h": 199.1,
+    "text": "느티마당 🌳",
+    "orig_text": "느티 마당",
+    "category": "outdoor",
+    "bg": "#F0FDF4",
+    "border": "#BBF7D0",
+    "color": "#15803D",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.3,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_150",
+    "row": 29,
+    "col": 33,
+    "x": 1285.0,
+    "y": 810.7,
+    "w": 49.2,
+    "h": 162.6,
+    "text": "화단",
+    "orig_text": "화단",
+    "category": "outdoor",
+    "bg": "#ECFDF5",
+    "border": "#A7F3D0",
+    "color": "#047857",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "garden",
+    "editable": false
+  },
+  {
+    "id": "cell_151",
+    "row": 29,
+    "col": 34,
+    "x": 1334.2,
+    "y": 810.7,
+    "w": 64.4,
+    "h": 162.6,
+    "text": "급식실",
+    "orig_text": "급 식 실",
+    "category": "facility",
+    "bg": "#FFFBEB",
+    "border": "#FDE68A",
+    "color": "#B45309",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_152",
+    "row": 29,
+    "col": 35,
+    "x": 1398.6,
+    "y": 810.7,
+    "w": 39.4,
+    "h": 19.7,
+    "text": "자료실",
+    "orig_text": "자료실",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 10.1,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_153",
+    "row": 29,
+    "col": 36,
+    "x": 1438.0,
+    "y": 810.7,
+    "w": 20.5,
+    "h": 19.7,
+    "text": "주방",
+    "orig_text": "주 방",
+    "category": "facility",
+    "bg": "#FFFBEB",
+    "border": "#FDE68A",
+    "color": "#B45309",
+    "smart": false,
+    "bold": true,
+    "font_size": 8,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_154",
+    "row": 29,
+    "col": 37,
+    "x": 1458.5,
+    "y": 810.7,
+    "w": 65.9,
+    "h": 49.8,
+    "text": "5-3",
+    "orig_text": "5-3",
+    "category": "grade5",
+    "bg": "#E0F2F1",
+    "border": "#80CBC4",
+    "color": "#004D40",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_155",
+    "row": 30,
+    "col": 35,
+    "x": 1398.6,
+    "y": 830.4,
+    "w": 59.9,
+    "h": 30.1,
+    "text": "유치원 교무실",
+    "orig_text": "(유)교무실",
+    "category": "kinder",
+    "bg": "#FFFDE7",
+    "border": "#FBC02D",
+    "color": "#D97706",
+    "smart": false,
+    "bold": true,
+    "font_size": 8,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_156",
+    "row": 30,
+    "col": 38,
+    "x": 1524.4,
+    "y": 830.4,
+    "w": 68.1,
+    "h": 30.1,
+    "text": "준비실",
+    "orig_text": "준비실",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_157",
+    "row": 31,
+    "col": 2,
+    "x": 90.3,
+    "y": 860.5,
+    "w": 47.0,
+    "h": 131.1,
+    "text": "보도",
+    "orig_text": "보 도",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": false
+  },
+  {
+    "id": "cell_158",
+    "row": 31,
+    "col": 35,
+    "x": 1398.6,
+    "y": 860.5,
+    "w": 59.9,
+    "h": 48.0,
+    "text": "유치원 도담반",
+    "orig_text": "(유) 도담반",
+    "category": "kinder",
+    "bg": "#FFFDE7",
+    "border": "#FBC02D",
+    "color": "#D97706",
+    "smart": false,
+    "bold": true,
+    "font_size": 8,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_159",
+    "row": 31,
+    "col": 37,
+    "x": 1458.5,
+    "y": 860.5,
+    "w": 65.9,
+    "h": 48.0,
+    "text": "5-2",
+    "orig_text": "5-2",
+    "category": "grade5",
+    "bg": "#E0F2F1",
+    "border": "#80CBC4",
+    "color": "#004D40",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_160",
+    "row": 31,
+    "col": 38,
+    "x": 1524.4,
+    "y": 860.5,
+    "w": 68.1,
+    "h": 66.3,
+    "text": "컴퓨터 1실",
+    "orig_text": "컴퓨터  1실",
+    "category": "special",
+    "bg": "#F5F3FF",
+    "border": "#C4B5FD",
+    "color": "#5B21B6",
+    "smart": false,
+    "bold": true,
+    "font_size": 11.6,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_161",
+    "row": 32,
+    "col": 35,
+    "x": 1398.6,
+    "y": 908.5,
+    "w": 59.9,
+    "h": 64.8,
+    "text": "유치원 돌봄\n·상상놀터",
+    "orig_text": "(유) 돌봄실/상상놀터",
+    "category": "kinder",
+    "bg": "#FFFDE7",
+    "border": "#FBC02D",
+    "color": "#D97706",
+    "smart": false,
+    "bold": true,
+    "font_size": 9.2,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_162",
+    "row": 32,
+    "col": 37,
+    "x": 1458.5,
+    "y": 908.5,
+    "w": 65.9,
+    "h": 64.8,
+    "text": "5-1",
+    "orig_text": "5-1",
+    "category": "grade5",
+    "bg": "#E0F2F1",
+    "border": "#80CBC4",
+    "color": "#004D40",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_163",
+    "row": 33,
+    "col": 38,
+    "x": 1524.4,
+    "y": 926.8,
+    "w": 68.1,
+    "h": 19.7,
+    "text": "3D프린터",
+    "orig_text": "3D프린터",
+    "category": "special",
+    "bg": "#F5F3FF",
+    "border": "#C4B5FD",
+    "color": "#5B21B6",
+    "smart": false,
+    "bold": true,
+    "font_size": 13.1,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_164",
+    "row": 34,
+    "col": 38,
+    "x": 1524.4,
+    "y": 946.5,
+    "w": 68.1,
+    "h": 26.7,
+    "text": "5년 연구실",
+    "orig_text": "5년연구실",
+    "category": "research",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 11.6,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_165",
+    "row": 35,
+    "col": 33,
+    "x": 1285.0,
+    "y": 973.3,
+    "w": 49.2,
+    "h": 36.6,
+    "text": "현관앞",
+    "orig_text": "현관앞",
+    "category": "facility",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#64748B",
+    "smart": false,
+    "bold": true,
+    "font_size": 13.3,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_166",
+    "row": 35,
+    "col": 34,
+    "x": 1334.2,
+    "y": 973.3,
+    "w": 64.4,
+    "h": 36.6,
+    "text": "현관",
+    "orig_text": "현관",
+    "category": "facility",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#64748B",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_167",
+    "row": 35,
+    "col": 35,
+    "x": 1398.6,
+    "y": 973.3,
+    "w": 59.9,
+    "h": 36.6,
+    "text": "계단",
+    "orig_text": "계단",
+    "category": "facility",
+    "bg": "#F1F5F9",
+    "border": "#CBD5E1",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_168",
+    "row": 35,
+    "col": 37,
+    "x": 1458.5,
+    "y": 973.3,
+    "w": 65.9,
+    "h": 36.6,
+    "text": "계단",
+    "orig_text": "계단",
+    "category": "facility",
+    "bg": "#F1F5F9",
+    "border": "#CBD5E1",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_169",
+    "row": 35,
+    "col": 38,
+    "x": 1524.4,
+    "y": 973.3,
+    "w": 68.1,
+    "h": 36.6,
+    "text": "계단",
+    "orig_text": "계단",
+    "category": "facility",
+    "bg": "#F1F5F9",
+    "border": "#CBD5E1",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_170",
+    "row": 36,
+    "col": 2,
+    "x": 90.3,
+    "y": 991.6,
+    "w": 47.0,
+    "h": 60.9,
+    "text": "",
+    "orig_text": "",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": false
+  },
+  {
+    "id": "cell_171",
+    "row": 37,
+    "col": 26,
+    "x": 1121.3,
+    "y": 1009.9,
+    "w": 121.5,
+    "h": 42.6,
+    "text": "계단",
+    "orig_text": "계단",
+    "category": "facility",
+    "bg": "#F1F5F9",
+    "border": "#CBD5E1",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_172",
+    "row": 37,
+    "col": 31,
+    "x": 1242.7,
+    "y": 1009.9,
+    "w": 91.5,
+    "h": 42.6,
+    "text": "",
+    "orig_text": "",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": false
+  },
+  {
+    "id": "cell_173",
+    "row": 37,
+    "col": 34,
+    "x": 1334.2,
+    "y": 1009.9,
+    "w": 64.4,
+    "h": 46.9,
+    "text": "화장실",
+    "orig_text": "화장실",
+    "category": "facility",
+    "bg": "#ECFEFF",
+    "border": "#A5F3FC",
+    "color": "#0E7490",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_174",
+    "row": 37,
+    "col": 35,
+    "x": 1398.6,
+    "y": 1009.9,
+    "w": 59.9,
+    "h": 46.9,
+    "text": "화장실",
+    "orig_text": "화장실",
+    "category": "facility",
+    "bg": "#ECFEFF",
+    "border": "#A5F3FC",
+    "color": "#0E7490",
+    "smart": false,
+    "bold": true,
+    "font_size": 16.7,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_175",
+    "row": 37,
+    "col": 37,
+    "x": 1458.5,
+    "y": 1009.9,
+    "w": 65.9,
+    "h": 46.9,
+    "text": "화장실",
+    "orig_text": "화장실",
+    "category": "facility",
+    "bg": "#ECFEFF",
+    "border": "#A5F3FC",
+    "color": "#0E7490",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_176",
+    "row": 37,
+    "col": 38,
+    "x": 1524.4,
+    "y": 1009.9,
+    "w": 68.1,
+    "h": 42.6,
+    "text": "화장실",
+    "orig_text": "화장실",
+    "category": "facility",
+    "bg": "#ECFEFF",
+    "border": "#A5F3FC",
+    "color": "#0E7490",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_177",
+    "row": 38,
+    "col": 4,
+    "x": 137.3,
+    "y": 1028.2,
+    "w": 126.9,
+    "h": 24.3,
+    "text": "계단",
+    "orig_text": "계단",
+    "category": "facility",
+    "bg": "#F1F5F9",
+    "border": "#CBD5E1",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_178",
+    "row": 38,
+    "col": 7,
+    "x": 264.2,
+    "y": 1028.2,
+    "w": 809.2,
+    "h": 24.3,
+    "text": "보          도",
+    "orig_text": "보          도",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_179",
+    "row": 38,
+    "col": 25,
+    "x": 1073.4,
+    "y": 1028.2,
+    "w": 47.9,
+    "h": 24.3,
+    "text": "",
+    "orig_text": "",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": false
+  },
+  {
+    "id": "cell_180",
+    "row": 39,
+    "col": 0,
+    "x": 22.0,
+    "y": 1052.5,
+    "w": 31.3,
+    "h": 83.5,
+    "text": "",
+    "orig_text": "",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": false
+  },
+  {
+    "id": "cell_181",
+    "row": 39,
+    "col": 1,
+    "x": 53.3,
+    "y": 1052.5,
+    "w": 183.8,
+    "h": 44.0,
+    "text": "교문",
+    "orig_text": "교문",
+    "category": "outdoor",
+    "bg": "#1E293B",
+    "border": "#0F172A",
+    "color": "#FFFFFF",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": true
+  },
+  {
+    "id": "cell_182",
+    "row": 39,
+    "col": 6,
+    "x": 237.1,
+    "y": 1052.5,
+    "w": 554.7,
+    "h": 44.0,
+    "text": "주차장",
+    "orig_text": "주차장",
+    "category": "outdoor",
+    "bg": "#F1F5F9",
+    "border": "#CBD5E1",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "parking",
+    "editable": true
+  },
+  {
+    "id": "cell_183",
+    "row": 39,
+    "col": 19,
+    "x": 791.8,
+    "y": 1052.5,
+    "w": 542.4,
+    "h": 44.0,
+    "text": "모덕관 (강당·체육관)",
+    "orig_text": "모 덕 관 (강 당)",
+    "category": "gym",
+    "bg": "#EFF6FF",
+    "border": "#BFDBFE",
+    "color": "#1D4ED8",
+    "smart": false,
+    "bold": true,
+    "font_size": 26,
+    "special_type": "gym",
+    "editable": true
+  },
+  {
+    "id": "cell_184",
+    "row": 39,
+    "col": 38,
+    "x": 1524.4,
+    "y": 1052.5,
+    "w": 128.4,
+    "h": 44.0,
+    "text": "",
+    "orig_text": "",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "",
+    "editable": false
+  },
+  {
+    "id": "cell_185",
+    "row": 40,
+    "col": 34,
+    "x": 1334.2,
+    "y": 1056.8,
+    "w": 190.2,
+    "h": 39.7,
+    "text": "강당앞",
+    "orig_text": "강당앞",
+    "category": "gym",
+    "bg": "#EFF6FF",
+    "border": "#BFDBFE",
+    "color": "#1D4ED8",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.5,
+    "special_type": "gym",
+    "editable": true
+  },
+  {
+    "id": "cell_186",
+    "row": 41,
+    "col": 1,
+    "x": 53.3,
+    "y": 1096.5,
+    "w": 1599.4,
+    "h": 15.4,
+    "text": "",
+    "orig_text": "",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": true,
+    "font_size": 9.0,
+    "special_type": "",
+    "editable": false
+  },
+  {
+    "id": "cell_187",
+    "row": 42,
+    "col": 1,
+    "x": 53.3,
+    "y": 1111.9,
+    "w": 1604.7,
+    "h": 24.1,
+    "text": "담장밖 언덕",
+    "orig_text": "담장밖 언덕",
+    "category": "outdoor",
+    "bg": "#F0FDF4",
+    "border": "#BBF7D0",
+    "color": "#15803D",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.2,
+    "special_type": "",
+    "editable": false
+  }
+];
+    const DEFAULT_MAIN = [
+  {
+    "id": "mb_0",
+    "row": 7,
+    "col": 1,
+    "x": 100.0,
+    "y": 106.0,
+    "w": 35.3,
+    "h": 217.5,
+    "text": "",
+    "orig_text": "",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": false,
+    "font_size": 12,
+    "editable": false
+  },
+  {
+    "id": "mb_1",
+    "row": 7,
+    "col": 2,
+    "x": 135.3,
+    "y": 106.0,
+    "w": 591.2,
+    "h": 23.5,
+    "text": "",
+    "orig_text": "",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": false,
+    "font_size": 12,
+    "editable": false
+  },
+  {
+    "id": "mb_2",
+    "row": 7,
+    "col": 17,
+    "x": 726.5,
+    "y": 106.0,
+    "w": 44.6,
+    "h": 195.7,
+    "text": "EV",
+    "orig_text": "엘 리 베 이 트",
+    "category": "facility",
+    "bg": "#F1F5F9",
+    "border": "#CBD5E1",
+    "color": "#475569",
+    "smart": false,
+    "bold": false,
+    "font_size": 24,
+    "editable": true
+  },
+  {
+    "id": "mb_3",
+    "row": 7,
+    "col": 18,
+    "x": 771.1,
+    "y": 106.0,
+    "w": 106.0,
+    "h": 45.4,
+    "text": "6년 연구실",
+    "orig_text": "6년연구실",
+    "category": "research",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": false,
+    "font_size": 18.9,
+    "editable": true
+  },
+  {
+    "id": "mb_4",
+    "row": 7,
+    "col": 21,
+    "x": 877.1,
+    "y": 106.0,
+    "w": 74.3,
+    "h": 45.4,
+    "text": "옥상계단",
+    "orig_text": "옥상계단",
+    "category": "facility",
+    "bg": "#F1F5F9",
+    "border": "#CBD5E1",
+    "color": "#475569",
+    "smart": false,
+    "bold": false,
+    "font_size": 16.2,
+    "editable": true
+  },
+  {
+    "id": "mb_5",
+    "row": 7,
+    "col": 22,
+    "x": 951.4,
+    "y": 106.0,
+    "w": 89.1,
+    "h": 45.4,
+    "text": "문서고",
+    "orig_text": "문서고",
+    "category": "admin",
+    "bg": "#F1F5F9",
+    "border": "#CBD5E1",
+    "color": "#1E293B",
+    "smart": false,
+    "bold": true,
+    "font_size": 24,
+    "editable": true
+  },
+  {
+    "id": "mb_6",
+    "row": 7,
+    "col": 24,
+    "x": 1040.4,
+    "y": 106.0,
+    "w": 531.9,
+    "h": 139.3,
+    "text": "뒷     뜰 ★표시: 디지털교과서 적용 smart 단말 설치실",
+    "orig_text": "뒷     뜰 ★표시: 디지털교과서 적용 smart 단말 설치실",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": false,
+    "font_size": 19.1,
+    "editable": true
+  },
+  {
+    "id": "mb_7",
+    "row": 7,
+    "col": 39,
+    "x": 1572.3,
+    "y": 106.0,
+    "w": 57.7,
+    "h": 195.7,
+    "text": "양 궁 장",
+    "orig_text": "양 궁 장",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": false,
+    "font_size": 11.8,
+    "editable": true
+  },
+  {
+    "id": "mb_8",
+    "row": 8,
+    "col": 2,
+    "x": 135.3,
+    "y": 129.5,
+    "w": 32.7,
+    "h": 172.1,
+    "text": "",
+    "orig_text": "",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": false,
+    "font_size": 12,
+    "editable": false
+  },
+  {
+    "id": "mb_9",
+    "row": 8,
+    "col": 3,
+    "x": 168.0,
+    "y": 129.5,
+    "w": 12.3,
+    "h": 43.7,
+    "text": "",
+    "orig_text": "",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": false,
+    "font_size": 12,
+    "editable": false
+  },
+  {
+    "id": "mb_10",
+    "row": 8,
+    "col": 4,
+    "x": 180.3,
+    "y": 129.5,
+    "w": 69.6,
+    "h": 43.7,
+    "text": "동력실",
+    "orig_text": "동력실",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": false,
+    "font_size": 19.9,
+    "editable": true
+  },
+  {
+    "id": "mb_11",
+    "row": 8,
+    "col": 5,
+    "x": 249.9,
+    "y": 129.5,
+    "w": 103.7,
+    "h": 43.7,
+    "text": "",
+    "orig_text": "",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": false,
+    "font_size": 12,
+    "editable": false
+  },
+  {
+    "id": "mb_12",
+    "row": 8,
+    "col": 9,
+    "x": 353.5,
+    "y": 129.5,
+    "w": 80.5,
+    "h": 43.7,
+    "text": "창고",
+    "orig_text": "창고",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": false,
+    "font_size": 24,
+    "editable": true
+  },
+  {
+    "id": "mb_13",
+    "row": 8,
+    "col": 10,
+    "x": 434.0,
+    "y": 129.5,
+    "w": 61.3,
+    "h": 43.7,
+    "text": "창고",
+    "orig_text": "창고",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": false,
+    "font_size": 24,
+    "editable": true
+  },
+  {
+    "id": "mb_14",
+    "row": 8,
+    "col": 12,
+    "x": 495.3,
+    "y": 129.5,
+    "w": 70.7,
+    "h": 43.7,
+    "text": "창고",
+    "orig_text": "창고",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": false,
+    "font_size": 24,
+    "editable": true
+  },
+  {
+    "id": "mb_15",
+    "row": 8,
+    "col": 14,
+    "x": 566.0,
+    "y": 129.5,
+    "w": 160.5,
+    "h": 43.7,
+    "text": "",
+    "orig_text": "",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": false,
+    "font_size": 12,
+    "editable": false
+  },
+  {
+    "id": "mb_16",
+    "row": 9,
+    "col": 18,
+    "x": 771.1,
+    "y": 151.4,
+    "w": 106.0,
+    "h": 43.7,
+    "text": "3년 연구실",
+    "orig_text": "3년연구실",
+    "category": "research",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": false,
+    "font_size": 18.9,
+    "editable": true
+  },
+  {
+    "id": "mb_17",
+    "row": 9,
+    "col": 21,
+    "x": 877.1,
+    "y": 151.4,
+    "w": 74.3,
+    "h": 93.9,
+    "text": "",
+    "orig_text": "",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": false,
+    "font_size": 12,
+    "editable": false
+  },
+  {
+    "id": "mb_18",
+    "row": 9,
+    "col": 22,
+    "x": 951.4,
+    "y": 151.4,
+    "w": 89.1,
+    "h": 43.7,
+    "text": "4년 연구실",
+    "orig_text": "4년연구실",
+    "category": "research",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": false,
+    "font_size": 15.6,
+    "editable": true
+  },
+  {
+    "id": "mb_19",
+    "row": 10,
+    "col": 3,
+    "x": 168.0,
+    "y": 173.2,
+    "w": 558.5,
+    "h": 128.4,
+    "text": "",
+    "orig_text": "",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": false,
+    "font_size": 12,
+    "editable": false
+  },
+  {
+    "id": "mb_20",
+    "row": 11,
+    "col": 18,
+    "x": 771.1,
+    "y": 195.1,
+    "w": 106.0,
+    "h": 50.3,
+    "text": "1년 연구실\n(역사관)",
+    "orig_text": "(역사관) 1년연구실",
+    "category": "research",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": false,
+    "font_size": 17.5,
+    "editable": true
+  },
+  {
+    "id": "mb_21",
+    "row": 11,
+    "col": 22,
+    "x": 951.4,
+    "y": 195.1,
+    "w": 89.1,
+    "h": 50.3,
+    "text": "인쇄실",
+    "orig_text": "인쇄실",
+    "category": "admin",
+    "bg": "#F1F5F9",
+    "border": "#CBD5E1",
+    "color": "#1E293B",
+    "smart": false,
+    "bold": true,
+    "font_size": 24,
+    "editable": true
+  },
+  {
+    "id": "mb_22",
+    "row": 12,
+    "col": 18,
+    "x": 771.1,
+    "y": 245.3,
+    "w": 106.0,
+    "h": 21.4,
+    "text": "급탕실",
+    "orig_text": "급탕실",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": false,
+    "font_size": 12.8,
+    "editable": true
+  },
+  {
+    "id": "mb_23",
+    "row": 12,
+    "col": 21,
+    "x": 877.1,
+    "y": 245.3,
+    "w": 74.3,
+    "h": 56.3,
+    "text": "뒷문 통로",
+    "orig_text": "뒷문 통로",
+    "category": "facility",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#64748B",
+    "smart": false,
+    "bold": false,
+    "font_size": 14.3,
+    "editable": true
+  },
+  {
+    "id": "mb_24",
+    "row": 12,
+    "col": 22,
+    "x": 951.4,
+    "y": 245.3,
+    "w": 89.1,
+    "h": 56.3,
+    "text": "직원 화장실",
+    "orig_text": "직원 화장실",
+    "category": "facility",
+    "bg": "#ECFEFF",
+    "border": "#A5F3FC",
+    "color": "#0E7490",
+    "smart": false,
+    "bold": false,
+    "font_size": 14.3,
+    "editable": true
+  },
+  {
+    "id": "mb_25",
+    "row": 12,
+    "col": 24,
+    "x": 1040.4,
+    "y": 245.3,
+    "w": 81.1,
+    "h": 56.3,
+    "text": "분리수거장",
+    "orig_text": "분리수거장",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": false,
+    "font_size": 14.3,
+    "editable": true
+  },
+  {
+    "id": "mb_26",
+    "row": 12,
+    "col": 26,
+    "x": 1121.6,
+    "y": 245.3,
+    "w": 96.0,
+    "h": 56.3,
+    "text": "다목적실",
+    "orig_text": "다목적실",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": false,
+    "font_size": 21.5,
+    "editable": true
+  },
+  {
+    "id": "mb_27",
+    "row": 12,
+    "col": 30,
+    "x": 1217.6,
+    "y": 245.3,
+    "w": 354.8,
+    "h": 56.3,
+    "text": "",
+    "orig_text": "",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": false,
+    "font_size": 12,
+    "editable": false
+  },
+  {
+    "id": "mb_28",
+    "row": 13,
+    "col": 18,
+    "x": 771.1,
+    "y": 266.7,
+    "w": 106.0,
+    "h": 34.9,
+    "text": "숙직실",
+    "orig_text": "숙직실",
+    "category": "admin",
+    "bg": "#F1F5F9",
+    "border": "#CBD5E1",
+    "color": "#1E293B",
+    "smart": false,
+    "bold": true,
+    "font_size": 24,
+    "editable": true
+  },
+  {
+    "id": "mb_29",
+    "row": 14,
+    "col": 2,
+    "x": 135.3,
+    "y": 301.7,
+    "w": 32.7,
+    "h": 178.5,
+    "text": "",
+    "orig_text": "",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": false,
+    "font_size": 12,
+    "editable": false
+  },
+  {
+    "id": "mb_30",
+    "row": 14,
+    "col": 3,
+    "x": 168.0,
+    "y": 301.7,
+    "w": 81.9,
+    "h": 43.7,
+    "text": "화장실",
+    "orig_text": "화장실",
+    "category": "facility",
+    "bg": "#ECFEFF",
+    "border": "#A5F3FC",
+    "color": "#0E7490",
+    "smart": false,
+    "bold": false,
+    "font_size": 23.8,
+    "editable": true
+  },
+  {
+    "id": "mb_31",
+    "row": 14,
+    "col": 5,
+    "x": 249.9,
+    "y": 301.7,
+    "w": 77.7,
+    "h": 43.7,
+    "text": "계단",
+    "orig_text": "계단",
+    "category": "facility",
+    "bg": "#F1F5F9",
+    "border": "#CBD5E1",
+    "color": "#475569",
+    "smart": false,
+    "bold": false,
+    "font_size": 24,
+    "editable": true
+  },
+  {
+    "id": "mb_32",
+    "row": 14,
+    "col": 8,
+    "x": 327.6,
+    "y": 301.7,
+    "w": 106.4,
+    "h": 43.7,
+    "text": "6-1",
+    "orig_text": "6-1",
+    "category": "grade6",
+    "bg": "#E3F2FD",
+    "border": "#90CAF9",
+    "color": "#0D47A1",
+    "smart": false,
+    "bold": true,
+    "font_size": 24,
+    "editable": true
+  },
+  {
+    "id": "mb_33",
+    "row": 14,
+    "col": 10,
+    "x": 434.0,
+    "y": 301.7,
+    "w": 96.6,
+    "h": 43.7,
+    "text": "6-2",
+    "orig_text": "6-2",
+    "category": "grade6",
+    "bg": "#E3F2FD",
+    "border": "#90CAF9",
+    "color": "#0D47A1",
+    "smart": false,
+    "bold": true,
+    "font_size": 24,
+    "editable": true
+  },
+  {
+    "id": "mb_34",
+    "row": 14,
+    "col": 13,
+    "x": 530.6,
+    "y": 301.7,
+    "w": 106.0,
+    "h": 43.7,
+    "text": "6-3",
+    "orig_text": "6-3",
+    "category": "grade6",
+    "bg": "#E3F2FD",
+    "border": "#90CAF9",
+    "color": "#0D47A1",
+    "smart": false,
+    "bold": true,
+    "font_size": 24,
+    "editable": true
+  },
+  {
+    "id": "mb_35",
+    "row": 14,
+    "col": 16,
+    "x": 636.7,
+    "y": 301.7,
+    "w": 89.8,
+    "h": 43.7,
+    "text": "6-4",
+    "orig_text": "6-4",
+    "category": "grade6",
+    "bg": "#E3F2FD",
+    "border": "#90CAF9",
+    "color": "#0D47A1",
+    "smart": false,
+    "bold": true,
+    "font_size": 24,
+    "editable": true
+  },
+  {
+    "id": "mb_36",
+    "row": 14,
+    "col": 17,
+    "x": 726.5,
+    "y": 301.7,
+    "w": 115.2,
+    "h": 43.7,
+    "text": "6-5",
+    "orig_text": "6-5",
+    "category": "grade6",
+    "bg": "#E3F2FD",
+    "border": "#90CAF9",
+    "color": "#0D47A1",
+    "smart": false,
+    "bold": true,
+    "font_size": 24,
+    "editable": true
+  },
+  {
+    "id": "mb_37",
+    "row": 14,
+    "col": 20,
+    "x": 841.7,
+    "y": 301.7,
+    "w": 109.6,
+    "h": 43.7,
+    "text": "4층 계단",
+    "orig_text": "4층 계단",
+    "category": "facility",
+    "bg": "#F1F5F9",
+    "border": "#CBD5E1",
+    "color": "#475569",
+    "smart": false,
+    "bold": false,
+    "font_size": 24,
+    "editable": true
+  },
+  {
+    "id": "mb_38",
+    "row": 14,
+    "col": 22,
+    "x": 951.4,
+    "y": 301.7,
+    "w": 89.1,
+    "h": 43.7,
+    "text": "4-1",
+    "orig_text": "4-1",
+    "category": "grade4",
+    "bg": "#EDE7F6",
+    "border": "#B39DDB",
+    "color": "#4A148C",
+    "smart": false,
+    "bold": true,
+    "font_size": 24,
+    "editable": true
+  },
+  {
+    "id": "mb_39",
+    "row": 14,
+    "col": 24,
+    "x": 1040.4,
+    "y": 301.7,
+    "w": 81.1,
+    "h": 43.7,
+    "text": "4-2",
+    "orig_text": "4-2",
+    "category": "grade4",
+    "bg": "#EDE7F6",
+    "border": "#B39DDB",
+    "color": "#4A148C",
+    "smart": false,
+    "bold": true,
+    "font_size": 24,
+    "editable": true
+  },
+  {
+    "id": "mb_40",
+    "row": 14,
+    "col": 26,
+    "x": 1121.6,
+    "y": 301.7,
+    "w": 75.8,
+    "h": 43.7,
+    "text": "4-3",
+    "orig_text": "4-3",
+    "category": "grade4",
+    "bg": "#EDE7F6",
+    "border": "#B39DDB",
+    "color": "#4A148C",
+    "smart": false,
+    "bold": true,
+    "font_size": 24,
+    "editable": true
+  },
+  {
+    "id": "mb_41",
+    "row": 14,
+    "col": 29,
+    "x": 1197.3,
+    "y": 301.7,
+    "w": 80.9,
+    "h": 43.7,
+    "text": "4-4",
+    "orig_text": "4-4",
+    "category": "grade4",
+    "bg": "#EDE7F6",
+    "border": "#B39DDB",
+    "color": "#4A148C",
+    "smart": false,
+    "bold": true,
+    "font_size": 24,
+    "editable": true
+  },
+  {
+    "id": "mb_42",
+    "row": 15,
+    "col": 1,
+    "x": 100.0,
+    "y": 323.5,
+    "w": 35.3,
+    "h": 792.5,
+    "text": "담장 밖 언 덕",
+    "orig_text": "담장 밖 언 덕",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": false,
+    "font_size": 9,
+    "editable": true
+  },
+  {
+    "id": "mb_43",
+    "row": 16,
+    "col": 3,
+    "x": 168.0,
+    "y": 345.4,
+    "w": 81.9,
+    "h": 47.4,
+    "text": "화장실",
+    "orig_text": "화장실",
+    "category": "facility",
+    "bg": "#ECFEFF",
+    "border": "#A5F3FC",
+    "color": "#0E7490",
+    "smart": false,
+    "bold": false,
+    "font_size": 23.8,
+    "editable": true
+  },
+  {
+    "id": "mb_44",
+    "row": 16,
+    "col": 5,
+    "x": 249.9,
+    "y": 345.4,
+    "w": 77.7,
+    "h": 47.4,
+    "text": "계단",
+    "orig_text": "계단",
+    "category": "facility",
+    "bg": "#F1F5F9",
+    "border": "#CBD5E1",
+    "color": "#475569",
+    "smart": false,
+    "bold": false,
+    "font_size": 24,
+    "editable": true
+  },
+  {
+    "id": "mb_45",
+    "row": 16,
+    "col": 8,
+    "x": 327.6,
+    "y": 345.4,
+    "w": 106.4,
+    "h": 47.4,
+    "text": "3-1",
+    "orig_text": "3-1",
+    "category": "grade3",
+    "bg": "#FFF3E0",
+    "border": "#FFB74D",
+    "color": "#E65100",
+    "smart": false,
+    "bold": true,
+    "font_size": 24,
+    "editable": true
+  },
+  {
+    "id": "mb_46",
+    "row": 16,
+    "col": 10,
+    "x": 434.0,
+    "y": 345.4,
+    "w": 96.6,
+    "h": 47.4,
+    "text": "3-2",
+    "orig_text": "3-2",
+    "category": "grade3",
+    "bg": "#FFF3E0",
+    "border": "#FFB74D",
+    "color": "#E65100",
+    "smart": false,
+    "bold": true,
+    "font_size": 24,
+    "editable": true
+  },
+  {
+    "id": "mb_47",
+    "row": 16,
+    "col": 13,
+    "x": 530.6,
+    "y": 345.4,
+    "w": 106.0,
+    "h": 47.4,
+    "text": "3-3",
+    "orig_text": "3-3",
+    "category": "grade3",
+    "bg": "#FFF3E0",
+    "border": "#FFB74D",
+    "color": "#E65100",
+    "smart": false,
+    "bold": true,
+    "font_size": 24,
+    "editable": true
+  },
+  {
+    "id": "mb_48",
+    "row": 16,
+    "col": 16,
+    "x": 636.7,
+    "y": 345.4,
+    "w": 89.8,
+    "h": 47.4,
+    "text": "3-4",
+    "orig_text": "3-4",
+    "category": "grade3",
+    "bg": "#FFF3E0",
+    "border": "#FFB74D",
+    "color": "#E65100",
+    "smart": false,
+    "bold": true,
+    "font_size": 24,
+    "editable": true
+  },
+  {
+    "id": "mb_49",
+    "row": 16,
+    "col": 17,
+    "x": 726.5,
+    "y": 345.4,
+    "w": 115.2,
+    "h": 47.4,
+    "text": "교육복지실",
+    "orig_text": "교육 복지실",
+    "category": "care",
+    "bg": "#FFF1F2",
+    "border": "#FECDD3",
+    "color": "#9F1239",
+    "smart": false,
+    "bold": true,
+    "font_size": 21.0,
+    "editable": true
+  },
+  {
+    "id": "mb_50",
+    "row": 16,
+    "col": 20,
+    "x": 841.7,
+    "y": 345.4,
+    "w": 109.6,
+    "h": 47.4,
+    "text": "3층 계단",
+    "orig_text": "3층 계단",
+    "category": "facility",
+    "bg": "#F1F5F9",
+    "border": "#CBD5E1",
+    "color": "#475569",
+    "smart": false,
+    "bold": false,
+    "font_size": 24,
+    "editable": true
+  },
+  {
+    "id": "mb_51",
+    "row": 16,
+    "col": 22,
+    "x": 951.4,
+    "y": 345.4,
+    "w": 89.1,
+    "h": 47.4,
+    "text": "2-1",
+    "orig_text": "2-1",
+    "category": "grade2",
+    "bg": "#FCE4EC",
+    "border": "#F48FB1",
+    "color": "#AD1457",
+    "smart": false,
+    "bold": true,
+    "font_size": 24,
+    "editable": true
+  },
+  {
+    "id": "mb_52",
+    "row": 16,
+    "col": 24,
+    "x": 1040.4,
+    "y": 345.4,
+    "w": 81.1,
+    "h": 47.4,
+    "text": "2-2",
+    "orig_text": "2-2",
+    "category": "grade2",
+    "bg": "#FCE4EC",
+    "border": "#F48FB1",
+    "color": "#AD1457",
+    "smart": false,
+    "bold": true,
+    "font_size": 24,
+    "editable": true
+  },
+  {
+    "id": "mb_53",
+    "row": 16,
+    "col": 26,
+    "x": 1121.6,
+    "y": 345.4,
+    "w": 75.8,
+    "h": 47.4,
+    "text": "2-3",
+    "orig_text": "2-3",
+    "category": "grade2",
+    "bg": "#FCE4EC",
+    "border": "#F48FB1",
+    "color": "#AD1457",
+    "smart": false,
+    "bold": true,
+    "font_size": 24,
+    "editable": true
+  },
+  {
+    "id": "mb_54",
+    "row": 16,
+    "col": 29,
+    "x": 1197.3,
+    "y": 345.4,
+    "w": 80.9,
+    "h": 47.4,
+    "text": "방과후지원실",
+    "orig_text": "방과후 지원실",
+    "category": "care",
+    "bg": "#FFF1F2",
+    "border": "#FECDD3",
+    "color": "#9F1239",
+    "smart": false,
+    "bold": true,
+    "font_size": 11.9,
+    "editable": true
+  },
+  {
+    "id": "mb_55",
+    "row": 17,
+    "col": 3,
+    "x": 168.0,
+    "y": 392.8,
+    "w": 81.9,
+    "h": 43.7,
+    "text": "화장실",
+    "orig_text": "화장실",
+    "category": "facility",
+    "bg": "#ECFEFF",
+    "border": "#A5F3FC",
+    "color": "#0E7490",
+    "smart": false,
+    "bold": false,
+    "font_size": 23.8,
+    "editable": true
+  },
+  {
+    "id": "mb_56",
+    "row": 17,
+    "col": 5,
+    "x": 249.9,
+    "y": 392.8,
+    "w": 77.7,
+    "h": 43.7,
+    "text": "계단",
+    "orig_text": "계단",
+    "category": "facility",
+    "bg": "#F1F5F9",
+    "border": "#CBD5E1",
+    "color": "#475569",
+    "smart": false,
+    "bold": false,
+    "font_size": 24,
+    "editable": true
+  },
+  {
+    "id": "mb_57",
+    "row": 17,
+    "col": 8,
+    "x": 327.6,
+    "y": 392.8,
+    "w": 106.4,
+    "h": 43.7,
+    "text": "1-1",
+    "orig_text": "1-1",
+    "category": "grade1",
+    "bg": "#E8F5E9",
+    "border": "#A5D6A7",
+    "color": "#1B5E20",
+    "smart": false,
+    "bold": true,
+    "font_size": 24,
+    "editable": true
+  },
+  {
+    "id": "mb_58",
+    "row": 17,
+    "col": 10,
+    "x": 434.0,
+    "y": 392.8,
+    "w": 96.6,
+    "h": 43.7,
+    "text": "1-2",
+    "orig_text": "1-2",
+    "category": "grade1",
+    "bg": "#E8F5E9",
+    "border": "#A5D6A7",
+    "color": "#1B5E20",
+    "smart": false,
+    "bold": true,
+    "font_size": 24,
+    "editable": true
+  },
+  {
+    "id": "mb_59",
+    "row": 17,
+    "col": 13,
+    "x": 530.6,
+    "y": 392.8,
+    "w": 106.0,
+    "h": 43.7,
+    "text": "1-3",
+    "orig_text": "1-3",
+    "category": "grade1",
+    "bg": "#E8F5E9",
+    "border": "#A5D6A7",
+    "color": "#1B5E20",
+    "smart": false,
+    "bold": true,
+    "font_size": 24,
+    "editable": true
+  },
+  {
+    "id": "mb_60",
+    "row": 17,
+    "col": 16,
+    "x": 636.7,
+    "y": 392.8,
+    "w": 89.8,
+    "h": 43.7,
+    "text": "학부모상담실",
+    "orig_text": "학부모 상담실",
+    "category": "care",
+    "bg": "#FFF1F2",
+    "border": "#FECDD3",
+    "color": "#9F1239",
+    "smart": false,
+    "bold": true,
+    "font_size": 13.4,
+    "editable": true
+  },
+  {
+    "id": "mb_61",
+    "row": 17,
+    "col": 17,
+    "x": 726.5,
+    "y": 392.8,
+    "w": 115.2,
+    "h": 43.7,
+    "text": "모덕쉼터",
+    "orig_text": "모덕쉼터",
+    "category": "care",
+    "bg": "#FFF1F2",
+    "border": "#FECDD3",
+    "color": "#9F1239",
+    "smart": false,
+    "bold": true,
+    "font_size": 24,
+    "editable": true
+  },
+  {
+    "id": "mb_62",
+    "row": 17,
+    "col": 20,
+    "x": 841.7,
+    "y": 392.8,
+    "w": 109.6,
+    "h": 43.7,
+    "text": "2층 계단",
+    "orig_text": "2층 계단",
+    "category": "facility",
+    "bg": "#F1F5F9",
+    "border": "#CBD5E1",
+    "color": "#475569",
+    "smart": false,
+    "bold": false,
+    "font_size": 24,
+    "editable": true
+  },
+  {
+    "id": "mb_63",
+    "row": 17,
+    "col": 22,
+    "x": 951.4,
+    "y": 392.8,
+    "w": 64.9,
+    "h": 43.7,
+    "text": "교무실",
+    "orig_text": "교무실",
+    "category": "admin",
+    "bg": "#F1F5F9",
+    "border": "#CBD5E1",
+    "color": "#1E293B",
+    "smart": false,
+    "bold": true,
+    "font_size": 18.4,
+    "editable": true
+  },
+  {
+    "id": "mb_64",
+    "row": 17,
+    "col": 23,
+    "x": 1016.3,
+    "y": 392.8,
+    "w": 24.1,
+    "h": 43.7,
+    "text": "서버실",
+    "orig_text": "서 버 실",
+    "category": "admin",
+    "bg": "#F1F5F9",
+    "border": "#CBD5E1",
+    "color": "#1E293B",
+    "smart": false,
+    "bold": true,
+    "font_size": 9,
+    "editable": true
+  },
+  {
+    "id": "mb_65",
+    "row": 17,
+    "col": 24,
+    "x": 1040.4,
+    "y": 392.8,
+    "w": 81.1,
+    "h": 43.7,
+    "text": "보건실",
+    "orig_text": "보건실",
+    "category": "admin",
+    "bg": "#F1F5F9",
+    "border": "#CBD5E1",
+    "color": "#1E293B",
+    "smart": false,
+    "bold": true,
+    "font_size": 23.6,
+    "editable": true
+  },
+  {
+    "id": "mb_66",
+    "row": 17,
+    "col": 26,
+    "x": 1121.6,
+    "y": 392.8,
+    "w": 75.8,
+    "h": 43.7,
+    "text": "돌봄 2실",
+    "orig_text": "돌봄2실",
+    "category": "care",
+    "bg": "#FFF1F2",
+    "border": "#FECDD3",
+    "color": "#9F1239",
+    "smart": false,
+    "bold": true,
+    "font_size": 16.1,
+    "editable": true
+  },
+  {
+    "id": "mb_67",
+    "row": 17,
+    "col": 29,
+    "x": 1197.3,
+    "y": 392.8,
+    "w": 80.9,
+    "h": 43.7,
+    "text": "돌봄 1실",
+    "orig_text": "돌봄1실",
+    "category": "care",
+    "bg": "#FFF1F2",
+    "border": "#FECDD3",
+    "color": "#9F1239",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.3,
+    "editable": true
+  },
+  {
+    "id": "mb_68",
+    "row": 19,
+    "col": 3,
+    "x": 168.0,
+    "y": 436.5,
+    "w": 81.9,
+    "h": 43.7,
+    "text": "화장실",
+    "orig_text": "화장실",
+    "category": "facility",
+    "bg": "#ECFEFF",
+    "border": "#A5F3FC",
+    "color": "#0E7490",
+    "smart": false,
+    "bold": false,
+    "font_size": 23.8,
+    "editable": true
+  },
+  {
+    "id": "mb_69",
+    "row": 19,
+    "col": 5,
+    "x": 249.9,
+    "y": 436.5,
+    "w": 77.7,
+    "h": 43.7,
+    "text": "현관",
+    "orig_text": "현관",
+    "category": "facility",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#64748B",
+    "smart": false,
+    "bold": false,
+    "font_size": 24,
+    "editable": true
+  },
+  {
+    "id": "mb_70",
+    "row": 19,
+    "col": 8,
+    "x": 327.6,
+    "y": 436.5,
+    "w": 106.4,
+    "h": 43.7,
+    "text": "통합교육반 1",
+    "orig_text": "통합교육반 1",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": false,
+    "font_size": 15.9,
+    "editable": true
+  },
+  {
+    "id": "mb_71",
+    "row": 19,
+    "col": 10,
+    "x": 434.0,
+    "y": 436.5,
+    "w": 96.6,
+    "h": 43.7,
+    "text": "전담실",
+    "orig_text": "전담실",
+    "category": "research",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": false,
+    "font_size": 24,
+    "editable": true
+  },
+  {
+    "id": "mb_72",
+    "row": 19,
+    "col": 13,
+    "x": 530.6,
+    "y": 436.5,
+    "w": 106.0,
+    "h": 43.7,
+    "text": "교장실",
+    "orig_text": "교장실",
+    "category": "admin",
+    "bg": "#F1F5F9",
+    "border": "#CBD5E1",
+    "color": "#1E293B",
+    "smart": false,
+    "bold": true,
+    "font_size": 24,
+    "editable": true
+  },
+  {
+    "id": "mb_73",
+    "row": 19,
+    "col": 16,
+    "x": 636.7,
+    "y": 436.5,
+    "w": 89.8,
+    "h": 43.7,
+    "text": "행정실",
+    "orig_text": "행정실",
+    "category": "admin",
+    "bg": "#F1F5F9",
+    "border": "#CBD5E1",
+    "color": "#1E293B",
+    "smart": false,
+    "bold": true,
+    "font_size": 24,
+    "editable": true
+  },
+  {
+    "id": "mb_74",
+    "row": 19,
+    "col": 17,
+    "x": 726.5,
+    "y": 436.5,
+    "w": 224.9,
+    "h": 43.7,
+    "text": "중앙현관",
+    "orig_text": "중앙현관",
+    "category": "facility",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#64748B",
+    "smart": false,
+    "bold": false,
+    "font_size": 24,
+    "editable": true
+  },
+  {
+    "id": "mb_75",
+    "row": 19,
+    "col": 22,
+    "x": 951.4,
+    "y": 436.5,
+    "w": 89.1,
+    "h": 43.7,
+    "text": "방송실",
+    "orig_text": "방송실",
+    "category": "admin",
+    "bg": "#F1F5F9",
+    "border": "#CBD5E1",
+    "color": "#1E293B",
+    "smart": false,
+    "bold": true,
+    "font_size": 24,
+    "editable": true
+  },
+  {
+    "id": "mb_76",
+    "row": 19,
+    "col": 24,
+    "x": 1040.4,
+    "y": 436.5,
+    "w": 81.1,
+    "h": 43.7,
+    "text": "피아노실",
+    "orig_text": "피아노실",
+    "category": "special",
+    "bg": "#F5F3FF",
+    "border": "#C4B5FD",
+    "color": "#5B21B6",
+    "smart": false,
+    "bold": true,
+    "font_size": 17.8,
+    "editable": true
+  },
+  {
+    "id": "mb_77",
+    "row": 19,
+    "col": 26,
+    "x": 1121.6,
+    "y": 436.5,
+    "w": 156.6,
+    "h": 90.9,
+    "text": "화   단",
+    "orig_text": "화   단",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": false,
+    "font_size": 24,
+    "editable": true
+  },
+  {
+    "id": "mb_78",
+    "row": 21,
+    "col": 2,
+    "x": 135.3,
+    "y": 480.2,
+    "w": 114.5,
+    "h": 47.2,
+    "text": "",
+    "orig_text": "",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": false,
+    "font_size": 12,
+    "editable": false
+  },
+  {
+    "id": "mb_79",
+    "row": 21,
+    "col": 5,
+    "x": 249.9,
+    "y": 480.2,
+    "w": 77.7,
+    "h": 47.2,
+    "text": "현관앞",
+    "orig_text": "현관앞",
+    "category": "facility",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#64748B",
+    "smart": false,
+    "bold": false,
+    "font_size": 22.5,
+    "editable": true
+  },
+  {
+    "id": "mb_80",
+    "row": 21,
+    "col": 8,
+    "x": 327.6,
+    "y": 480.2,
+    "w": 398.9,
+    "h": 47.2,
+    "text": "화단",
+    "orig_text": "화단",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": false,
+    "font_size": 24,
+    "editable": false
+  },
+  {
+    "id": "mb_81",
+    "row": 21,
+    "col": 17,
+    "x": 726.5,
+    "y": 480.2,
+    "w": 224.9,
+    "h": 47.2,
+    "text": "중앙현관 앞",
+    "orig_text": "중앙현관 앞",
+    "category": "facility",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#64748B",
+    "smart": false,
+    "bold": false,
+    "font_size": 24,
+    "editable": true
+  },
+  {
+    "id": "mb_82",
+    "row": 21,
+    "col": 22,
+    "x": 951.4,
+    "y": 480.2,
+    "w": 170.2,
+    "h": 47.2,
+    "text": "화단",
+    "orig_text": "화단",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": false,
+    "font_size": 24,
+    "editable": false
+  },
+  {
+    "id": "mb_83",
+    "row": 22,
+    "col": 2,
+    "x": 135.3,
+    "y": 527.4,
+    "w": 45.0,
+    "h": 54.8,
+    "text": "보도",
+    "orig_text": "보도",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": false,
+    "font_size": 17.6,
+    "editable": false
+  },
+  {
+    "id": "mb_84",
+    "row": 22,
+    "col": 4,
+    "x": 180.3,
+    "y": 527.4,
+    "w": 546.2,
+    "h": 30.9,
+    "text": "화단 앞 보도",
+    "orig_text": "화단 앞  보도",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": false,
+    "font_size": 21.8,
+    "editable": false
+  },
+  {
+    "id": "mb_85",
+    "row": 22,
+    "col": 17,
+    "x": 726.5,
+    "y": 527.4,
+    "w": 224.9,
+    "h": 30.9,
+    "text": "계 단",
+    "orig_text": "계 단",
+    "category": "facility",
+    "bg": "#F1F5F9",
+    "border": "#CBD5E1",
+    "color": "#475569",
+    "smart": false,
+    "bold": false,
+    "font_size": 21.8,
+    "editable": true
+  },
+  {
+    "id": "mb_86",
+    "row": 22,
+    "col": 22,
+    "x": 951.4,
+    "y": 527.4,
+    "w": 170.2,
+    "h": 30.9,
+    "text": "화단 앞 보도",
+    "orig_text": "화단 앞  보도",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": false,
+    "font_size": 21.8,
+    "editable": false
+  },
+  {
+    "id": "mb_87",
+    "row": 22,
+    "col": 26,
+    "x": 1121.6,
+    "y": 527.4,
+    "w": 156.6,
+    "h": 54.8,
+    "text": "계  단",
+    "orig_text": "계  단",
+    "category": "facility",
+    "bg": "#F1F5F9",
+    "border": "#CBD5E1",
+    "color": "#475569",
+    "smart": false,
+    "bold": false,
+    "font_size": 24,
+    "editable": true
+  },
+  {
+    "id": "mb_88",
+    "row": 23,
+    "col": 4,
+    "x": 180.3,
+    "y": 558.3,
+    "w": 860.1,
+    "h": 23.9,
+    "text": "보  도",
+    "orig_text": "보  도",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": false,
+    "font_size": 15.2,
+    "editable": true
+  },
+  {
+    "id": "mb_89",
+    "row": 23,
+    "col": 24,
+    "x": 1040.4,
+    "y": 558.3,
+    "w": 81.1,
+    "h": 23.9,
+    "text": "급수대",
+    "orig_text": "급수대",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": false,
+    "font_size": 15.2,
+    "editable": true
+  }
+];
+    const DEFAULT_EAST = [
+  {
+    "id": "ew_0",
+    "row": 14,
+    "col": 33,
+    "x": 40.0,
+    "y": 483.1,
+    "w": 85.3,
+    "h": 55.8,
+    "text": "복도",
+    "orig_text": "복도",
+    "category": "facility",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#64748B",
+    "smart": false,
+    "bold": false,
+    "font_size": 21,
+    "editable": true
+  },
+  {
+    "id": "ew_1",
+    "row": 14,
+    "col": 34,
+    "x": 40.0,
+    "y": 410.0,
+    "w": 177.9,
+    "h": 73.0,
+    "text": "화장실",
+    "orig_text": "화장실",
+    "category": "facility",
+    "bg": "#ECFEFF",
+    "border": "#A5F3FC",
+    "color": "#0E7490",
+    "smart": false,
+    "bold": false,
+    "font_size": 21,
+    "editable": true
+  },
+  {
+    "id": "ew_2",
+    "row": 14,
+    "col": 35,
+    "x": 40.0,
+    "y": 342.1,
+    "w": 177.9,
+    "h": 67.9,
+    "text": "화장실",
+    "orig_text": "화장실",
+    "category": "facility",
+    "bg": "#ECFEFF",
+    "border": "#A5F3FC",
+    "color": "#0E7490",
+    "smart": false,
+    "bold": false,
+    "font_size": 21,
+    "editable": true
+  },
+  {
+    "id": "ew_3",
+    "row": 14,
+    "col": 37,
+    "x": 40.0,
+    "y": 267.3,
+    "w": 177.9,
+    "h": 74.8,
+    "text": "화장실",
+    "orig_text": "화장실",
+    "category": "facility",
+    "bg": "#ECFEFF",
+    "border": "#A5F3FC",
+    "color": "#0E7490",
+    "smart": false,
+    "bold": false,
+    "font_size": 21,
+    "editable": true
+  },
+  {
+    "id": "ew_4",
+    "row": 14,
+    "col": 38,
+    "x": 40.0,
+    "y": 190.0,
+    "w": 220.6,
+    "h": 77.3,
+    "text": "",
+    "orig_text": "",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": false,
+    "font_size": 12,
+    "editable": false
+  },
+  {
+    "id": "ew_5",
+    "row": 16,
+    "col": 33,
+    "x": 125.3,
+    "y": 483.1,
+    "w": 135.3,
+    "h": 55.8,
+    "text": "복도",
+    "orig_text": "복도",
+    "category": "facility",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#64748B",
+    "smart": false,
+    "bold": false,
+    "font_size": 21,
+    "editable": true
+  },
+  {
+    "id": "ew_6",
+    "row": 17,
+    "col": 34,
+    "x": 217.9,
+    "y": 410.0,
+    "w": 85.3,
+    "h": 73.0,
+    "text": "2년 연구실",
+    "orig_text": "2년 연구실",
+    "category": "research",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": false,
+    "font_size": 14.9,
+    "editable": true
+  },
+  {
+    "id": "ew_7",
+    "row": 17,
+    "col": 35,
+    "x": 217.9,
+    "y": 342.1,
+    "w": 262.8,
+    "h": 67.9,
+    "text": "도서실",
+    "orig_text": "도서실 ★",
+    "category": "special",
+    "bg": "#EFF6FF",
+    "border": "#3B82F6",
+    "color": "#1E3A8A",
+    "smart": true,
+    "bold": true,
+    "font_size": 21,
+    "editable": true
+  },
+  {
+    "id": "ew_8",
+    "row": 17,
+    "col": 37,
+    "x": 217.9,
+    "y": 267.3,
+    "w": 127.9,
+    "h": 74.8,
+    "text": "상담실",
+    "orig_text": "상담실",
+    "category": "care",
+    "bg": "#FFF1F2",
+    "border": "#FECDD3",
+    "color": "#9F1239",
+    "smart": false,
+    "bold": true,
+    "font_size": 21,
+    "editable": true
+  },
+  {
+    "id": "ew_9",
+    "row": 18,
+    "col": 33,
+    "x": 260.6,
+    "y": 483.1,
+    "w": 220.2,
+    "h": 55.8,
+    "text": "복도",
+    "orig_text": "복도",
+    "category": "facility",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#64748B",
+    "smart": false,
+    "bold": false,
+    "font_size": 21,
+    "editable": true
+  },
+  {
+    "id": "ew_10",
+    "row": 18,
+    "col": 38,
+    "x": 260.6,
+    "y": 190.0,
+    "w": 85.3,
+    "h": 77.3,
+    "text": "",
+    "orig_text": "",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": false,
+    "font_size": 12,
+    "editable": false
+  },
+  {
+    "id": "ew_11",
+    "row": 19,
+    "col": 34,
+    "x": 303.2,
+    "y": 410.0,
+    "w": 177.5,
+    "h": 73.0,
+    "text": "컴퓨터 2실",
+    "orig_text": "컴퓨터  2실 ★",
+    "category": "special",
+    "bg": "#EFF6FF",
+    "border": "#3B82F6",
+    "color": "#1E3A8A",
+    "smart": true,
+    "bold": true,
+    "font_size": 21,
+    "editable": true
+  },
+  {
+    "id": "ew_12",
+    "row": 20,
+    "col": 37,
+    "x": 345.9,
+    "y": 267.3,
+    "w": 134.9,
+    "h": 74.8,
+    "text": "통합교육반 2",
+    "orig_text": "통합 교육반 2",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": false,
+    "font_size": 20.5,
+    "editable": true
+  },
+  {
+    "id": "ew_13",
+    "row": 20,
+    "col": 38,
+    "x": 345.9,
+    "y": 190.0,
+    "w": 134.9,
+    "h": 77.3,
+    "text": "음악실",
+    "orig_text": "음악실",
+    "category": "special",
+    "bg": "#F5F3FF",
+    "border": "#C4B5FD",
+    "color": "#5B21B6",
+    "smart": false,
+    "bold": true,
+    "font_size": 21,
+    "editable": true
+  },
+  {
+    "id": "ew_14",
+    "row": 22,
+    "col": 33,
+    "x": 480.8,
+    "y": 483.1,
+    "w": 107.0,
+    "h": 55.8,
+    "text": "현관앞",
+    "orig_text": "현관앞",
+    "category": "facility",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#64748B",
+    "smart": false,
+    "bold": false,
+    "font_size": 21,
+    "editable": true
+  },
+  {
+    "id": "ew_15",
+    "row": 22,
+    "col": 34,
+    "x": 480.8,
+    "y": 410.0,
+    "w": 107.0,
+    "h": 73.0,
+    "text": "현관",
+    "orig_text": "현관",
+    "category": "facility",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#64748B",
+    "smart": false,
+    "bold": false,
+    "font_size": 21,
+    "editable": true
+  },
+  {
+    "id": "ew_16",
+    "row": 22,
+    "col": 35,
+    "x": 480.8,
+    "y": 342.1,
+    "w": 107.0,
+    "h": 67.9,
+    "text": "계단",
+    "orig_text": "계단",
+    "category": "facility",
+    "bg": "#F1F5F9",
+    "border": "#CBD5E1",
+    "color": "#475569",
+    "smart": false,
+    "bold": false,
+    "font_size": 21,
+    "editable": true
+  },
+  {
+    "id": "ew_17",
+    "row": 22,
+    "col": 37,
+    "x": 480.8,
+    "y": 267.3,
+    "w": 107.0,
+    "h": 74.8,
+    "text": "계단",
+    "orig_text": "계단",
+    "category": "facility",
+    "bg": "#F1F5F9",
+    "border": "#CBD5E1",
+    "color": "#475569",
+    "smart": false,
+    "bold": false,
+    "font_size": 21,
+    "editable": true
+  },
+  {
+    "id": "ew_18",
+    "row": 22,
+    "col": 38,
+    "x": 480.8,
+    "y": 190.0,
+    "w": 107.0,
+    "h": 77.3,
+    "text": "계단",
+    "orig_text": "계단",
+    "category": "facility",
+    "bg": "#F1F5F9",
+    "border": "#CBD5E1",
+    "color": "#475569",
+    "smart": false,
+    "bold": false,
+    "font_size": 21,
+    "editable": true
+  },
+  {
+    "id": "ew_19",
+    "row": 24,
+    "col": 33,
+    "x": 587.8,
+    "y": 483.1,
+    "w": 478.4,
+    "h": 55.8,
+    "text": "화단",
+    "orig_text": "화단",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": false,
+    "font_size": 21,
+    "editable": false
+  },
+  {
+    "id": "ew_20",
+    "row": 24,
+    "col": 34,
+    "x": 587.8,
+    "y": 410.0,
+    "w": 362.3,
+    "h": 73.0,
+    "text": "식당",
+    "orig_text": "식 당",
+    "category": "facility",
+    "bg": "#FFFBEB",
+    "border": "#FDE68A",
+    "color": "#B45309",
+    "smart": false,
+    "bold": true,
+    "font_size": 21,
+    "editable": true
+  },
+  {
+    "id": "ew_21",
+    "row": 24,
+    "col": 35,
+    "x": 587.8,
+    "y": 342.1,
+    "w": 125.1,
+    "h": 67.9,
+    "text": "방과후 1실",
+    "orig_text": "방과후 1실",
+    "category": "care",
+    "bg": "#FFF1F2",
+    "border": "#FECDD3",
+    "color": "#9F1239",
+    "smart": false,
+    "bold": true,
+    "font_size": 21,
+    "editable": true
+  },
+  {
+    "id": "ew_22",
+    "row": 24,
+    "col": 37,
+    "x": 587.8,
+    "y": 267.3,
+    "w": 125.1,
+    "h": 74.8,
+    "text": "영어1",
+    "orig_text": "영어1",
+    "category": "special",
+    "bg": "#F5F3FF",
+    "border": "#C4B5FD",
+    "color": "#5B21B6",
+    "smart": false,
+    "bold": true,
+    "font_size": 21,
+    "editable": true
+  },
+  {
+    "id": "ew_23",
+    "row": 24,
+    "col": 38,
+    "x": 587.8,
+    "y": 190.0,
+    "w": 125.1,
+    "h": 77.3,
+    "text": "방과후 3실",
+    "orig_text": "방과후 3실",
+    "category": "care",
+    "bg": "#FFF1F2",
+    "border": "#FECDD3",
+    "color": "#9F1239",
+    "smart": false,
+    "bold": true,
+    "font_size": 21,
+    "editable": true
+  },
+  {
+    "id": "ew_24",
+    "row": 25,
+    "col": 35,
+    "x": 712.8,
+    "y": 342.1,
+    "w": 118.2,
+    "h": 67.9,
+    "text": "방과후 2실",
+    "orig_text": "방과후 2실",
+    "category": "care",
+    "bg": "#FFF1F2",
+    "border": "#FECDD3",
+    "color": "#9F1239",
+    "smart": false,
+    "bold": true,
+    "font_size": 21,
+    "editable": true
+  },
+  {
+    "id": "ew_25",
+    "row": 25,
+    "col": 37,
+    "x": 712.8,
+    "y": 267.3,
+    "w": 118.2,
+    "h": 74.8,
+    "text": "영어2",
+    "orig_text": "영어2",
+    "category": "special",
+    "bg": "#F5F3FF",
+    "border": "#C4B5FD",
+    "color": "#5B21B6",
+    "smart": false,
+    "bold": true,
+    "font_size": 21,
+    "editable": true
+  },
+  {
+    "id": "ew_26",
+    "row": 25,
+    "col": 38,
+    "x": 712.8,
+    "y": 190.0,
+    "w": 160.8,
+    "h": 77.3,
+    "text": "과학실",
+    "orig_text": "과학실",
+    "category": "special",
+    "bg": "#F5F3FF",
+    "border": "#C4B5FD",
+    "color": "#5B21B6",
+    "smart": false,
+    "bold": true,
+    "font_size": 21,
+    "editable": true
+  },
+  {
+    "id": "ew_27",
+    "row": 26,
+    "col": 35,
+    "x": 831.0,
+    "y": 342.1,
+    "w": 119.1,
+    "h": 67.9,
+    "text": "돌봄 3실",
+    "orig_text": "돌봄 3실",
+    "category": "care",
+    "bg": "#FFF1F2",
+    "border": "#FECDD3",
+    "color": "#9F1239",
+    "smart": false,
+    "bold": true,
+    "font_size": 21,
+    "editable": true
+  },
+  {
+    "id": "ew_28",
+    "row": 26,
+    "col": 37,
+    "x": 831.0,
+    "y": 267.3,
+    "w": 119.1,
+    "h": 74.8,
+    "text": "5-5",
+    "orig_text": "5-5",
+    "category": "grade5",
+    "bg": "#E0F2F1",
+    "border": "#80CBC4",
+    "color": "#004D40",
+    "smart": false,
+    "bold": true,
+    "font_size": 21,
+    "editable": true
+  },
+  {
+    "id": "ew_29",
+    "row": 27,
+    "col": 38,
+    "x": 873.6,
+    "y": 190.0,
+    "w": 76.4,
+    "h": 77.3,
+    "text": "준비실",
+    "orig_text": "준비실",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": false,
+    "font_size": 21,
+    "editable": true
+  },
+  {
+    "id": "ew_30",
+    "row": 28,
+    "col": 34,
+    "x": 950.1,
+    "y": 410.0,
+    "w": 116.1,
+    "h": 73.0,
+    "text": "",
+    "orig_text": "",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": false,
+    "font_size": 12,
+    "editable": false
+  },
+  {
+    "id": "ew_31",
+    "row": 28,
+    "col": 35,
+    "x": 950.1,
+    "y": 342.1,
+    "w": 116.1,
+    "h": 67.9,
+    "text": "유치원 놀이실",
+    "orig_text": "(유) 놀이실",
+    "category": "kinder",
+    "bg": "#FFFDE7",
+    "border": "#FBC02D",
+    "color": "#D97706",
+    "smart": false,
+    "bold": true,
+    "font_size": 16.3,
+    "editable": true
+  },
+  {
+    "id": "ew_32",
+    "row": 28,
+    "col": 37,
+    "x": 950.1,
+    "y": 267.3,
+    "w": 116.1,
+    "h": 74.8,
+    "text": "5-4",
+    "orig_text": "5-4",
+    "category": "grade5",
+    "bg": "#E0F2F1",
+    "border": "#80CBC4",
+    "color": "#004D40",
+    "smart": false,
+    "bold": true,
+    "font_size": 21,
+    "editable": true
+  },
+  {
+    "id": "ew_33",
+    "row": 28,
+    "col": 38,
+    "x": 950.1,
+    "y": 190.0,
+    "w": 162.0,
+    "h": 77.3,
+    "text": "창의융합실",
+    "orig_text": "창의 융합실",
+    "category": "special",
+    "bg": "#F5F3FF",
+    "border": "#C4B5FD",
+    "color": "#5B21B6",
+    "smart": false,
+    "bold": true,
+    "font_size": 21,
+    "editable": true
+  },
+  {
+    "id": "ew_34",
+    "row": 29,
+    "col": 33,
+    "x": 1066.2,
+    "y": 483.1,
+    "w": 379.1,
+    "h": 55.8,
+    "text": "화단",
+    "orig_text": "화단",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": false,
+    "font_size": 21,
+    "editable": false
+  },
+  {
+    "id": "ew_35",
+    "row": 29,
+    "col": 34,
+    "x": 1066.2,
+    "y": 410.0,
+    "w": 379.1,
+    "h": 73.0,
+    "text": "급식실",
+    "orig_text": "급 식 실",
+    "category": "facility",
+    "bg": "#FFFBEB",
+    "border": "#FDE68A",
+    "color": "#B45309",
+    "smart": false,
+    "bold": true,
+    "font_size": 21,
+    "editable": true
+  },
+  {
+    "id": "ew_36",
+    "row": 29,
+    "col": 35,
+    "x": 1066.2,
+    "y": 365.3,
+    "w": 46.0,
+    "h": 44.7,
+    "text": "자료실",
+    "orig_text": "자료실",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": false,
+    "font_size": 12.2,
+    "editable": true
+  },
+  {
+    "id": "ew_37",
+    "row": 29,
+    "col": 36,
+    "x": 1066.2,
+    "y": 342.1,
+    "w": 46.0,
+    "h": 23.2,
+    "text": "주방",
+    "orig_text": "주 방",
+    "category": "facility",
+    "bg": "#FFFBEB",
+    "border": "#FDE68A",
+    "color": "#B45309",
+    "smart": false,
+    "bold": true,
+    "font_size": 14.5,
+    "editable": true
+  },
+  {
+    "id": "ew_38",
+    "row": 29,
+    "col": 37,
+    "x": 1066.2,
+    "y": 267.3,
+    "w": 116.1,
+    "h": 74.8,
+    "text": "5-3",
+    "orig_text": "5-3",
+    "category": "grade5",
+    "bg": "#E0F2F1",
+    "border": "#80CBC4",
+    "color": "#004D40",
+    "smart": false,
+    "bold": true,
+    "font_size": 21,
+    "editable": true
+  },
+  {
+    "id": "ew_39",
+    "row": 30,
+    "col": 35,
+    "x": 1112.1,
+    "y": 342.1,
+    "w": 70.1,
+    "h": 67.9,
+    "text": "유치원 교무실",
+    "orig_text": "(유)교무실",
+    "category": "kinder",
+    "bg": "#FFFDE7",
+    "border": "#FBC02D",
+    "color": "#D97706",
+    "smart": false,
+    "bold": true,
+    "font_size": 9.3,
+    "editable": true
+  },
+  {
+    "id": "ew_40",
+    "row": 30,
+    "col": 38,
+    "x": 1112.1,
+    "y": 190.0,
+    "w": 70.1,
+    "h": 77.3,
+    "text": "준비실",
+    "orig_text": "준비실",
+    "category": "default",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": false,
+    "font_size": 20.0,
+    "editable": true
+  },
+  {
+    "id": "ew_41",
+    "row": 31,
+    "col": 35,
+    "x": 1182.3,
+    "y": 342.1,
+    "w": 112.0,
+    "h": 67.9,
+    "text": "유치원 도담반",
+    "orig_text": "(유) 도담반",
+    "category": "kinder",
+    "bg": "#FFFDE7",
+    "border": "#FBC02D",
+    "color": "#D97706",
+    "smart": false,
+    "bold": true,
+    "font_size": 15.6,
+    "editable": true
+  },
+  {
+    "id": "ew_42",
+    "row": 31,
+    "col": 37,
+    "x": 1182.3,
+    "y": 267.3,
+    "w": 112.0,
+    "h": 74.8,
+    "text": "5-2",
+    "orig_text": "5-2",
+    "category": "grade5",
+    "bg": "#E0F2F1",
+    "border": "#80CBC4",
+    "color": "#004D40",
+    "smart": false,
+    "bold": true,
+    "font_size": 21,
+    "editable": true
+  },
+  {
+    "id": "ew_43",
+    "row": 31,
+    "col": 38,
+    "x": 1182.3,
+    "y": 190.0,
+    "w": 154.6,
+    "h": 77.3,
+    "text": "컴퓨터 1실",
+    "orig_text": "컴퓨터  1실",
+    "category": "special",
+    "bg": "#F5F3FF",
+    "border": "#C4B5FD",
+    "color": "#5B21B6",
+    "smart": false,
+    "bold": true,
+    "font_size": 21,
+    "editable": true
+  },
+  {
+    "id": "ew_44",
+    "row": 32,
+    "col": 35,
+    "x": 1294.3,
+    "y": 342.1,
+    "w": 151.0,
+    "h": 67.9,
+    "text": "유치원 돌봄\n·상상놀터",
+    "orig_text": "(유) 돌봄실/상상놀터",
+    "category": "kinder",
+    "bg": "#FFFDE7",
+    "border": "#FBC02D",
+    "color": "#D97706",
+    "smart": false,
+    "bold": true,
+    "font_size": 15.5,
+    "editable": true
+  },
+  {
+    "id": "ew_45",
+    "row": 32,
+    "col": 37,
+    "x": 1294.3,
+    "y": 267.3,
+    "w": 151.0,
+    "h": 74.8,
+    "text": "5-1",
+    "orig_text": "5-1",
+    "category": "grade5",
+    "bg": "#E0F2F1",
+    "border": "#80CBC4",
+    "color": "#004D40",
+    "smart": false,
+    "bold": true,
+    "font_size": 21,
+    "editable": true
+  },
+  {
+    "id": "ew_46",
+    "row": 33,
+    "col": 38,
+    "x": 1336.9,
+    "y": 190.0,
+    "w": 46.0,
+    "h": 77.3,
+    "text": "3D프린터",
+    "orig_text": "3D프린터",
+    "category": "special",
+    "bg": "#F5F3FF",
+    "border": "#C4B5FD",
+    "color": "#5B21B6",
+    "smart": false,
+    "bold": true,
+    "font_size": 9.0,
+    "editable": true
+  },
+  {
+    "id": "ew_47",
+    "row": 34,
+    "col": 38,
+    "x": 1382.9,
+    "y": 190.0,
+    "w": 62.4,
+    "h": 77.3,
+    "text": "5년 연구실",
+    "orig_text": "5년연구실",
+    "category": "research",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#475569",
+    "smart": false,
+    "bold": false,
+    "font_size": 10.5,
+    "editable": true
+  },
+  {
+    "id": "ew_48",
+    "row": 35,
+    "col": 33,
+    "x": 1445.2,
+    "y": 483.1,
+    "w": 85.3,
+    "h": 55.8,
+    "text": "현관앞",
+    "orig_text": "현관앞",
+    "category": "facility",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#64748B",
+    "smart": false,
+    "bold": false,
+    "font_size": 21,
+    "editable": true
+  },
+  {
+    "id": "ew_49",
+    "row": 35,
+    "col": 34,
+    "x": 1445.2,
+    "y": 410.0,
+    "w": 85.3,
+    "h": 73.0,
+    "text": "현관",
+    "orig_text": "현관",
+    "category": "facility",
+    "bg": "#F8FAFC",
+    "border": "#E2E8F0",
+    "color": "#64748B",
+    "smart": false,
+    "bold": false,
+    "font_size": 21,
+    "editable": true
+  },
+  {
+    "id": "ew_50",
+    "row": 35,
+    "col": 35,
+    "x": 1445.2,
+    "y": 342.1,
+    "w": 85.3,
+    "h": 67.9,
+    "text": "계단",
+    "orig_text": "계단",
+    "category": "facility",
+    "bg": "#F1F5F9",
+    "border": "#CBD5E1",
+    "color": "#475569",
+    "smart": false,
+    "bold": false,
+    "font_size": 21,
+    "editable": true
+  },
+  {
+    "id": "ew_51",
+    "row": 35,
+    "col": 37,
+    "x": 1445.2,
+    "y": 267.3,
+    "w": 85.3,
+    "h": 74.8,
+    "text": "계단",
+    "orig_text": "계단",
+    "category": "facility",
+    "bg": "#F1F5F9",
+    "border": "#CBD5E1",
+    "color": "#475569",
+    "smart": false,
+    "bold": false,
+    "font_size": 21,
+    "editable": true
+  },
+  {
+    "id": "ew_52",
+    "row": 35,
+    "col": 38,
+    "x": 1445.2,
+    "y": 190.0,
+    "w": 85.3,
+    "h": 77.3,
+    "text": "계단",
+    "orig_text": "계단",
+    "category": "facility",
+    "bg": "#F1F5F9",
+    "border": "#CBD5E1",
+    "color": "#475569",
+    "smart": false,
+    "bold": false,
+    "font_size": 21,
+    "editable": true
+  },
+  {
+    "id": "ew_53",
+    "row": 37,
+    "col": 34,
+    "x": 1530.5,
+    "y": 410.0,
+    "w": 109.5,
+    "h": 73.0,
+    "text": "화장실",
+    "orig_text": "화장실",
+    "category": "facility",
+    "bg": "#ECFEFF",
+    "border": "#A5F3FC",
+    "color": "#0E7490",
+    "smart": false,
+    "bold": false,
+    "font_size": 21,
+    "editable": true
+  },
+  {
+    "id": "ew_54",
+    "row": 37,
+    "col": 35,
+    "x": 1530.5,
+    "y": 342.1,
+    "w": 109.5,
+    "h": 67.9,
+    "text": "화장실",
+    "orig_text": "화장실",
+    "category": "facility",
+    "bg": "#ECFEFF",
+    "border": "#A5F3FC",
+    "color": "#0E7490",
+    "smart": false,
+    "bold": false,
+    "font_size": 21,
+    "editable": true
+  },
+  {
+    "id": "ew_55",
+    "row": 37,
+    "col": 37,
+    "x": 1530.5,
+    "y": 267.3,
+    "w": 109.5,
+    "h": 74.8,
+    "text": "화장실",
+    "orig_text": "화장실",
+    "category": "facility",
+    "bg": "#ECFEFF",
+    "border": "#A5F3FC",
+    "color": "#0E7490",
+    "smart": false,
+    "bold": false,
+    "font_size": 21,
+    "editable": true
+  },
+  {
+    "id": "ew_56",
+    "row": 37,
+    "col": 38,
+    "x": 1530.5,
+    "y": 190.0,
+    "w": 99.4,
+    "h": 77.3,
+    "text": "화장실",
+    "orig_text": "화장실",
+    "category": "facility",
+    "bg": "#ECFEFF",
+    "border": "#A5F3FC",
+    "color": "#0E7490",
+    "smart": false,
+    "bold": false,
+    "font_size": 21,
+    "editable": true
+  }
+];
+
+    const THEMES = {
+      grade6: { bg: '#E3F2FD', border: '#90CAF9', text: '#0D47A1' },
+      grade5: { bg: '#E0F2F1', border: '#80CBC4', text: '#004D40' },
+      grade4: { bg: '#EDE7F6', border: '#B39DDB', text: '#4A148C' },
+      grade3: { bg: '#FFF3E0', border: '#FFB74D', text: '#E65100' },
+      grade2: { bg: '#FCE4EC', border: '#F48FB1', text: '#AD1457' },
+      grade1: { bg: '#E8F5E9', border: '#A5D6A7', text: '#1B5E20' },
+      kinder: { bg: '#FFFDE7', border: '#FBC02D', text: '#D97706' },
+      special: { bg: '#F5F3FF', border: '#C4B5FD', text: '#5B21B6' },
+      admin: { bg: '#F1F5F9', border: '#CBD5E1', text: '#1E293B' },
+      care: { bg: '#FFF1F2', border: '#FECDD3', text: '#9F1239' },
+      research: { bg: '#F8FAFC', border: '#E2E8F0', text: '#475569' },
+      facility: { bg: '#ECFEFF', border: '#A5F3FC', text: '#0E7490' }
+    };
+
+    let currentTab = 'total';
+    let isEditMode = false;
+    let editingCellId = null;
+    let fontScale = parseFloat(localStorage.getItem('modeok_font_scale') || '1.0');
+
+    let totalData = [];
+    let mainData = [];
+    let eastData = [];
+
+    function init() {
+      totalData = loadData('total', DEFAULT_TOTAL);
+      mainData = loadData('main', DEFAULT_MAIN);
+      eastData = loadData('east', DEFAULT_EAST);
+
+      updateFontScaleDisplay();
+      renderCurrentTab();
+    }
+
+    function calcCellFontSize(cell, tab, scale) {
+      if (!cell.text) return 12;
+      const lines = cell.text.includes('\n') ? cell.text.split('\n') : [cell.text];
+      const N = lines.length;
+      const availW = cell.w - (cell.smart ? 18 : 6);
+      const availH = cell.h - 6;
+      if (availW <= 4 || availH <= 4) return 8;
+
+      let maxUnits = 0;
+      for (let i = 0; i < lines.length; i++) {
+        let u = 0;
+        const l = lines[i];
+        for (let j = 0; j < l.length; j++) {
+          u += l.charCodeAt(j) > 127 ? 1.0 : 0.55;
+        }
+        if (u > maxUnits) maxUnits = u;
+      }
+      if (maxUnits <= 0) maxUnits = 1;
+
+      const fsW = availW / (maxUnits + 0.1);
+      const fsH = availH / (1.25 * N - 0.2);
+      const fsFit = Math.min(fsW, fsH);
+
+      let targetMax = 18;
+      if (tab === 'total') {
+        if (cell.text.includes('운동장') || cell.text.includes('모덕관')) targetMax = 28;
+        else if (N === 1) targetMax = 17.5;
+        else targetMax = 13.5;
+      } else if (tab === 'main') {
+        if (N === 1) targetMax = 24;
+        else targetMax = 17.5;
+      } else {
+        if (N === 1) targetMax = 21;
+        else targetMax = 15.5;
+      }
+
+      let baseFs = Math.max(8, Math.min(targetMax, fsFit));
+      return Math.max(7, Math.round(baseFs * scale * 10) / 10);
+    }
+
+    function changeFontScale(delta) {
+      fontScale = Math.round((fontScale + delta) * 10) / 10;
+      if (fontScale < 0.7) fontScale = 0.7;
+      if (fontScale > 2.0) fontScale = 2.0;
+      localStorage.setItem('modeok_font_scale', fontScale.toString());
+      updateFontScaleDisplay();
+      renderCurrentTab();
+      showToast(`🔤 글자 크기: ${Math.round(fontScale * 100)}%`);
+    }
+
+    function resetFontScale() {
+      fontScale = 1.0;
+      localStorage.setItem('modeok_font_scale', '1.0');
+      updateFontScaleDisplay();
+      renderCurrentTab();
+      showToast('🔤 글자 크기가 기본(100%)으로 복원되었습니다.');
+    }
+
+    function updateFontScaleDisplay() {
+      const el = document.getElementById('fontScaleDisplay');
+      if (el) el.textContent = `${Math.round(fontScale * 100)}%`;
+    }
+
+    function loadData(key, defaultData) {
+      const saved = localStorage.getItem('modeok_edit_' + key);
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          return defaultData.map(defCell => {
+            const userCell = parsed.find(p => p.id === defCell.id);
+            if (userCell) {
+              return {
+                ...defCell,
+                text: userCell.text,
+                bg: userCell.bg,
+                border: userCell.border,
+                color: userCell.color,
+                smart: userCell.smart,
+                category: userCell.category
+              };
+            }
+            return defCell;
+          });
+        } catch(e) {}
+      }
+      return JSON.parse(JSON.stringify(defaultData));
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tabBtn_' + tab).classList.add('active');
+
+      const hwpBtn = document.getElementById('hwpDownloadBtn');
+      if (tab === 'total') {
+        hwpBtn.href = '2026학년도 교실 배치도(그래픽형).hwp';
+        hwpBtn.download = '2026학년도 교실 배치도(그래픽형).hwp';
+      } else if (tab === 'main') {
+        hwpBtn.href = '2026학년도 교실 배치도(본관_정면).hwp';
+        hwpBtn.download = '2026학년도 교실 배치도(본관_정면).hwp';
+      } else if (tab === 'east') {
+        hwpBtn.href = '2026학년도 교실 배치도(동관_가로형).hwp';
+        hwpBtn.download = '2026학년도 교실 배치도(동관_가로형).hwp';
+      }
+
+      renderCurrentTab();
+      doSearch();
+    }
+
+    function getCurrentDataset() {
+      if (currentTab === 'total') return totalData;
+      if (currentTab === 'main') return mainData;
+      return eastData;
+    }
+
+    function renderCurrentTab() {
+      const data = getCurrentDataset();
+      const headerCont = document.getElementById('svgHeaderContainer');
+      const badgesCont = document.getElementById('svgBadgesContainer');
+      const cellsCont = document.getElementById('svgCellsContainer');
+      const footerCont = document.getElementById('svgFooterContainer');
+
+      headerCont.innerHTML = '';
+      badgesCont.innerHTML = '';
+      cellsCont.innerHTML = '';
+      footerCont.innerHTML = '';
+
+      let titleStr = '';
+      let subStr = '';
+      let footerLeft = '';
+      let footerRight = '';
+
+      if (currentTab === 'total') {
+        titleStr = '2026학년도 모덕초등학교 교실 배치도';
+        subStr = 'MODEOK ELEMENTARY SCHOOL CAMPUS FLOOR PLAN';
+        footerLeft = '모덕초등학교 교무실 | 2026학년도 교실 및 부속시설 종합 배치 안내도';
+        footerRight = '★ 디지털 스마트 단말실: 도서실, 컴퓨터 2실 | 1~6학년 전 학급, 유치원, 부속시설 종합';
+
+        headerCont.innerHTML = `
+          <rect x="22" y="10" width="1636" height="76" rx="8" fill="#0F172A" />
+          <text x="46" y="44" font-size="23" font-weight="800" fill="#FFFFFF" letter-spacing="0.5px">${titleStr}</text>
+          <text x="47" y="67" font-size="11.5" font-weight="500" fill="#94A3B8">${subStr}</text>
+          <g transform="translate(993, 25)">
+            <rect x="0" y="0" width="58" height="26" rx="4" fill="#E3F2FD" stroke="#90CAF9" />
+            <text x="29" y="17" font-size="11" font-weight="bold" fill="#0D47A1" text-anchor="middle">6학년</text>
+            <rect x="66" y="0" width="58" height="26" rx="4" fill="#E0F2F1" stroke="#80CBC4" />
+            <text x="95" y="17" font-size="11" font-weight="bold" fill="#004D40" text-anchor="middle">5학년</text>
+            <rect x="132" y="0" width="58" height="26" rx="4" fill="#EDE7F6" stroke="#B39DDB" />
+            <text x="161" y="17" font-size="11" font-weight="bold" fill="#4A148C" text-anchor="middle">4학년</text>
+            <rect x="198" y="0" width="58" height="26" rx="4" fill="#FFF3E0" stroke="#FFB74D" />
+            <text x="227" y="17" font-size="11" font-weight="bold" fill="#E65100" text-anchor="middle">3학년</text>
+            <rect x="264" y="0" width="58" height="26" rx="4" fill="#FCE4EC" stroke="#F48FB1" />
+            <text x="293" y="17" font-size="11" font-weight="bold" fill="#AD1457" text-anchor="middle">2학년</text>
+            <rect x="330" y="0" width="58" height="26" rx="4" fill="#E8F5E9" stroke="#A5D6A7" />
+            <text x="359" y="17" font-size="11" font-weight="bold" fill="#1B5E20" text-anchor="middle">1학년</text>
+            <rect x="396" y="0" width="62" height="26" rx="4" fill="#FFFDE7" stroke="#FBC02D" />
+            <text x="427" y="17" font-size="11" font-weight="bold" fill="#D97706" text-anchor="middle">유치원</text>
+            <rect x="466" y="0" width="180" height="26" rx="4" fill="#FEF3C7" stroke="#F59E0B" />
+            <circle cx="482" cy="13" r="7" fill="#F59E0B" />
+            <text x="482" y="16.5" font-size="10" font-weight="bold" fill="#FFFFFF" text-anchor="middle">★</text>
+            <text x="568" y="17" font-size="11" font-weight="bold" fill="#92400E" text-anchor="middle">디지털 스마트 단말실</text>
+          </g>
+        `;
+
+        badgesCont.innerHTML = `
+          <rect x="85.4" y="407.9" width="32" height="22" rx="4" fill="#1E40AF" />
+          <text x="101.4" y="422.9" font-size="11" font-weight="bold" fill="#FFFFFF" text-anchor="middle">4F</text>
+          <rect x="85.4" y="451.6" width="32" height="20" rx="4" fill="#EA580C" />
+          <text x="101.4" y="465.6" font-size="11" font-weight="bold" fill="#FFFFFF" text-anchor="middle">3F</text>
+          <rect x="85.4" y="491.0" width="32" height="20" rx="4" fill="#059669" />
+          <text x="101.4" y="505.0" font-size="11" font-weight="bold" fill="#FFFFFF" text-anchor="middle">2F</text>
+          <rect x="85.4" y="530.4" width="32" height="20" rx="4" fill="#334155" />
+          <text x="101.4" y="544.4" font-size="11" font-weight="bold" fill="#FFFFFF" text-anchor="middle">1F</text>
+        `;
+
+        footerCont.innerHTML = `
+          <rect x="22" y="1142" width="1636" height="42" rx="6" fill="#F8FAFC" stroke="#E2E8F0" />
+          <text x="42" y="1168" font-size="11" font-weight="500" fill="#64748B">${footerLeft}</text>
+          <text x="1638" y="1168" font-size="11" font-weight="500" fill="#94A3B8" text-anchor="end">${footerRight}</text>
+          <g transform="translate(1623, 104)">
+            <circle cx="0" cy="0" r="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
+            <polygon points="0,-10 3,0 0,-1.5 -3,0" fill="#EF4444" />
+            <polygon points="0,10 3,0 0,1.5 -3,0" fill="#64748B" />
+            <text x="0" y="-12" font-size="8" font-weight="bold" fill="#EF4444" text-anchor="middle">N</text>
+          </g>
+        `;
+      } else if (currentTab === 'main') {
+        titleStr = '2026학년도 모덕초등학교 본관 교실 배치도 (정면 뷰)';
+        subStr = 'MAIN BUILDING CLASSROOMS (FRONT ELEVATION VIEW)';
+        footerLeft = '모덕초등학교 교무실 | 본관 (1~4층 일반교실, 관리실, 연구동)';
+        footerRight = '4F: 6학년, 4학년 | 3F: 3학년, 2학년 | 2F: 1학년, 교무실, 보건실 | 1F: 행정실, 교장실';
+
+        headerCont.innerHTML = `
+          <rect x="55" y="10" width="1570" height="76" rx="8" fill="#0F172A" />
+          <text x="79" y="44" font-size="23" font-weight="800" fill="#FFFFFF" letter-spacing="0.5px">${titleStr}</text>
+          <text x="80" y="67" font-size="11.5" font-weight="500" fill="#94A3B8">${subStr}</text>
+        `;
+
+        badgesCont.innerHTML = `
+          <rect x="59" y="443" width="46" height="32" rx="6" fill="#1E40AF" />
+          <text x="82" y="464" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">4F</text>
+          <rect x="59" y="558" width="46" height="30" rx="6" fill="#EA580C" />
+          <text x="82" y="578" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">3F</text>
+          <rect x="59" y="661" width="46" height="30" rx="6" fill="#059669" />
+          <text x="82" y="681" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">2F</text>
+          <rect x="59" y="763" width="46" height="30" rx="6" fill="#334155" />
+          <text x="82" y="783" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">1F</text>
+        `;
+
+        footerCont.innerHTML = `
+          <rect x="55" y="1140" width="1570" height="42" rx="6" fill="#F8FAFC" stroke="#E2E8F0" />
+          <text x="75" y="1166" font-size="11.5" font-weight="500" fill="#64748B">${footerLeft}</text>
+          <text x="1605" y="1166" font-size="11.5" font-weight="500" fill="#94A3B8" text-anchor="end">${footerRight}</text>
+        `;
+      } else {
+        titleStr = '2026학년도 모덕초등학교 동관 교실 배치도 (가로 90도 회전 뷰)';
+        subStr = 'EAST WING CLASSROOMS (ROTATED 90° CCW / HORIZONTAL LAYOUT)';
+        footerLeft = '모덕초등학교 교무실 | 동관 (5학년 교실, 유치원, 식당/급식실, 특별실) - 가로 정방향 텍스트';
+        footerRight = '★ 스마트 단말실: 도서실, 컴퓨터 2실 | 5학년: 5-1 ~ 5-5 | 유치원: 놀이실, 도담반, 돌봄실';
+
+        headerCont.innerHTML = `
+          <rect x="40" y="10" width="1600" height="76" rx="8" fill="#0F172A" />
+          <text x="64" y="44" font-size="23" font-weight="800" fill="#FFFFFF" letter-spacing="0.5px">${titleStr}</text>
+          <text x="65" y="67" font-size="11.5" font-weight="500" fill="#94A3B8">${subStr}</text>
+        `;
+
+        badgesCont.innerHTML = `
+          <!-- Wayfinding Banner -->
+          <g transform="translate(40, 104)">
+            <rect x="0" y="0" width="340" height="42" rx="6" fill="#EEF2FF" stroke="#C7D2FE" />
+            <text x="170" y="26" font-size="13" font-weight="bold" fill="#3730A3" text-anchor="middle">◀ 본관 연구동 &amp; 모덕관 연결 통로 (서편)</text>
+            
+            <rect x="360" y="0" width="880" height="42" rx="6" fill="#F8FAFC" stroke="#E2E8F0" />
+            <text x="800" y="26" font-size="13.5" font-weight="700" fill="#334155" text-anchor="middle">동관 가로형 배치도: 본관 정면도 기준 셀 높이 최적화 (서 ↔ 동 수평 전개)</text>
+            
+            <rect x="1260" y="0" width="340" height="42" rx="6" fill="#F0FDF4" stroke="#BBF7D0" />
+            <text x="1430" y="26" font-size="13" font-weight="bold" fill="#166534" text-anchor="middle">운동장 &amp; 정문 출구 방향 (동편) ▶</text>
+          </g>
+
+          <!-- Information Cards Grid below building -->
+          <g transform="translate(40, 585)">
+            <!-- Card 1: 5th Grade -->
+            <rect x="0" y="0" width="385" height="440" rx="10" fill="#FFFFFF" stroke="#CCFBF1" stroke-width="1.5" />
+            <rect x="0" y="0" width="385" height="42" rx="10" fill="#0D9488" />
+            <text x="20" y="27" font-size="15" font-weight="bold" fill="#FFFFFF">🎓 5학년 일반학급 교실</text>
+            <g transform="translate(20, 68)">
+              <text x="0" y="0" font-size="14" font-weight="bold" fill="#134E4A">• 5-1 ~ 5-5 총 5개 학급 배치</text>
+              <text x="0" y="32" font-size="13" fill="#0F766E">• 본관 정면 교실과 균형 잡힌 셀 높이</text>
+              <text x="0" y="64" font-size="13" fill="#0F766E">• 복도 통로 및 화장실 근접 동선</text>
+              <text x="0" y="96" font-size="13" fill="#0F766E">• 가로 정자체(0도) 표기로 즉각 판독</text>
+              <rect x="0" y="130" width="345" height="200" rx="6" fill="#F0FDFA" stroke="#99F6E4" />
+              <text x="15" y="160" font-size="12.5" font-weight="bold" fill="#0F766E">【5학년 교실 위치 안내】</text>
+              <text x="15" y="195" font-size="12" fill="#134E4A">· 5-5 : 서측 연결통로 인접</text>
+              <text x="15" y="225" font-size="12" fill="#134E4A">· 5-4, 5-3 : 동관 중앙부 위치</text>
+              <text x="15" y="255" font-size="12" fill="#134E4A">· 5-2, 5-1 : 동측 식당 구역 인접</text>
+            </g>
+
+            <!-- Card 2: Kindergarten -->
+            <rect x="405" y="0" width="385" height="440" rx="10" fill="#FFFFFF" stroke="#FEF08A" stroke-width="1.5" />
+            <rect x="405" y="0" width="385" height="42" rx="10" fill="#D97706" />
+            <text x="425" y="27" font-size="15" font-weight="bold" fill="#FFFFFF">🧸 유치원 보육 및 놀이 공간</text>
+            <g transform="translate(425, 68)">
+              <text x="0" y="0" font-size="14" font-weight="bold" fill="#78350F">• 유치원 도담반 / 놀이실 / 교무실</text>
+              <text x="0" y="32" font-size="13" fill="#854D0E">• (유) 돌봄실 / 상상놀터 놀이체험</text>
+              <text x="0" y="64" font-size="13" fill="#854D0E">• 유아 전용 안전 이동 통로 확보</text>
+              <text x="0" y="96" font-size="13" fill="#854D0E">• 급식실 인접으로 편리한 식사 동선</text>
+              <rect x="0" y="130" width="345" height="200" rx="6" fill="#FEFCE8" stroke="#FDE047" />
+              <text x="15" y="160" font-size="12.5" font-weight="bold" fill="#854D0E">【유치원 특화 시설】</text>
+              <text x="15" y="195" font-size="12" fill="#713F12">· 도담반 : 만 3~5세 정규 교육과정</text>
+              <text x="15" y="225" font-size="12" fill="#713F12">· 유놀이실 : 신체 발달 실내 놀이실</text>
+              <text x="15" y="255" font-size="12" fill="#713F12">· 돌봄·상상놀터 : 방과후 돌봄 지원</text>
+            </g>
+
+            <!-- Card 3: Smart Class -->
+            <rect x="810" y="0" width="385" height="440" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.5" />
+            <rect x="810" y="0" width="385" height="42" rx="10" fill="#2563EB" />
+            <text x="830" y="27" font-size="15" font-weight="bold" fill="#FFFFFF">⭐ 디지털 스마트 단말실</text>
+            <g transform="translate(830, 68)">
+              <text x="0" y="0" font-size="14" font-weight="bold" fill="#1E3A8A">• 도서실★ : 스마트 전자도서관 완비</text>
+              <text x="0" y="32" font-size="13" fill="#1E40AF">• 컴퓨터 2실★ : 1인 1단말 코딩 수업</text>
+              <text x="0" y="64" font-size="13" fill="#1E40AF">• 창의융합실 &amp; 3D프린터실 연계</text>
+              <text x="0" y="96" font-size="13" fill="#1E40AF">• 미래형 에듀테크 교육 인프라</text>
+              <rect x="0" y="130" width="345" height="200" rx="6" fill="#EFF6FF" stroke="#93C5FD" />
+              <text x="15" y="160" font-size="12.5" font-weight="bold" fill="#1E40AF">【특별실 및 연구실】</text>
+              <text x="15" y="195" font-size="12" fill="#1E3A8A">· 컴퓨터 1·2실 : 최신 PC 및 단말기</text>
+              <text x="15" y="225" font-size="12" fill="#1E3A8A">· 창의융합실 : 메이커 및 AI 융합</text>
+              <text x="15" y="255" font-size="12" fill="#1E3A8A">· 5년 연구실 : 5학년 교수연구실</text>
+            </g>
+
+            <!-- Card 4: Meal & Activity -->
+            <rect x="1215" y="0" width="385" height="440" rx="10" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1.5" />
+            <rect x="1215" y="0" width="385" height="42" rx="10" fill="#D97706" />
+            <text x="1235" y="27" font-size="15" font-weight="bold" fill="#FFFFFF">🍽️ 급식 및 방과후 지원실</text>
+            <g transform="translate(1235, 68)">
+              <text x="0" y="0" font-size="14" font-weight="bold" fill="#78350F">• 학생 식당 및 급식실 조리장</text>
+              <text x="0" y="32" font-size="13" fill="#92400E">• 방과후 1·2·3실 프로그램 운영</text>
+              <text x="0" y="64" font-size="13" fill="#92400E">• 초등 돌봄 3실 상시 운영</text>
+              <text x="0" y="96" font-size="13" fill="#92400E">• 피아노실 등 방과후 특기적성</text>
+              <rect x="0" y="130" width="345" height="200" rx="6" fill="#FFFBEB" stroke="#FCD34D" />
+              <text x="15" y="160" font-size="12.5" font-weight="bold" fill="#92400E">【급식 및 학생 복지】</text>
+              <text x="15" y="195" font-size="12" fill="#78350F">· 식당 : 넓은 식사 공간 및 배식대</text>
+              <text x="15" y="225" font-size="12" fill="#78350F">· 급식실 주방 : 위생 조리 설비</text>
+              <text x="15" y="255" font-size="12" fill="#78350F">· 돌봄 3실 : 안전한 오후 돌봄</text>
+            </g>
+          </g>
+        `;
+
+        footerCont.innerHTML = `
+          <rect x="40" y="1140" width="1600" height="42" rx="6" fill="#F8FAFC" stroke="#E2E8F0" />
+          <text x="60" y="1166" font-size="11.5" font-weight="500" fill="#64748B">${footerLeft}</text>
+          <text x="1620" y="1166" font-size="11.5" font-weight="500" fill="#94A3B8" text-anchor="end">${footerRight}</text>
+        `;
+      }
+
+      // Render Cells
+      data.forEach(cell => {
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        g.setAttribute('class', 'cell-group' + (cell.editable ? ' editable' : ''));
+        g.setAttribute('id', 'grp_' + cell.id);
+        g.setAttribute('data-id', cell.id);
+
+        if (cell.editable) {
+          g.onclick = () => onCellClick(cell.id);
+        }
+
+        const pad = (cell.w > 20 && cell.h > 20 && cell.text) ? 1.0 : 0.3;
+        const rx = (cell.w > 25 && cell.h > 20 && cell.text) ? 4 : 1;
+        const strokeW = cell.smart ? 1.8 : (cell.text ? 1.2 : 0.6);
+
+        const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+        rect.setAttribute('class', 'cell-bg');
+        rect.setAttribute('x', cell.x + pad);
+        rect.setAttribute('y', cell.y + pad);
+        rect.setAttribute('width', Math.max(0, cell.w - 2 * pad));
+        rect.setAttribute('height', Math.max(0, cell.h - 2 * pad));
+        rect.setAttribute('rx', rx);
+        rect.setAttribute('fill', cell.bg);
+        rect.setAttribute('stroke', cell.border);
+        rect.setAttribute('stroke-width', strokeW);
+        g.appendChild(rect);
+
+        // Special decorative lines
+        if (cell.special_type === 'playground') {
+          const track = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+          track.setAttribute('x', cell.x + 24);
+          track.setAttribute('y', cell.y + 20);
+          track.setAttribute('width', cell.w - 48);
+          track.setAttribute('height', cell.h - 40);
+          track.setAttribute('rx', 36);
+          track.setAttribute('fill', 'none');
+          track.setAttribute('stroke', '#FDE68A');
+          track.setAttribute('stroke-width', 2);
+          track.setAttribute('stroke-dasharray', '10,6');
+          g.appendChild(track);
+        }
+
+        if (cell.special_type === 'gym') {
+          const court = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+          court.setAttribute('x', cell.x + 10);
+          court.setAttribute('y', cell.y + 6);
+          court.setAttribute('width', cell.w - 20);
+          court.setAttribute('height', cell.h - 12);
+          court.setAttribute('rx', 4);
+          court.setAttribute('fill', 'none');
+          court.setAttribute('stroke', '#BFDBFE');
+          court.setAttribute('stroke-width', 1.2);
+          g.appendChild(court);
+        }
+
+        // Smart star badge
+        if (cell.smart) {
+          const badge = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          badge.setAttribute('cx', cell.x + cell.w - 12);
+          badge.setAttribute('cy', cell.y + 12);
+          badge.setAttribute('r', 7);
+          badge.setAttribute('fill', '#F59E0B');
+          g.appendChild(badge);
+
+          const star = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          star.setAttribute('x', cell.x + cell.w - 12);
+          star.setAttribute('y', cell.y + 15.5);
+          star.setAttribute('font-size', '9');
+          star.setAttribute('font-weight', 'bold');
+          star.setAttribute('fill', '#FFFFFF');
+          star.setAttribute('text-anchor', 'middle');
+          star.textContent = '★';
+          g.appendChild(star);
+        }
+
+        // Text
+        if (cell.text) {
+          const cx = cell.x + cell.w / 2;
+          const cy = cell.y + cell.h / 2;
+
+          let lines = cell.text.includes('\n') ? cell.text.split('\n') : [cell.text];
+          let fontSize = calcCellFontSize(cell, currentTab, fontScale);
+
+          const lineHeight = fontSize * 1.25;
+          const startY = cy - (lines.length - 1) * lineHeight / 2 + fontSize * 0.35;
+
+          lines.forEach((line, lIdx) => {
+            const textElem = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+            textElem.setAttribute('x', cx);
+            textElem.setAttribute('y', startY + lIdx * lineHeight);
+            textElem.setAttribute('font-size', fontSize);
+            textElem.setAttribute('font-weight', (cell.bold || lines.length === 1) ? '700' : '600');
+            textElem.setAttribute('fill', cell.color);
+            textElem.setAttribute('text-anchor', 'middle');
+            textElem.textContent = line;
+            g.appendChild(textElem);
+          });
+        }
+
+        cellsCont.appendChild(g);
+      });
+    }
+
+    function toggleEditMode() {
+      isEditMode = !isEditMode;
+      document.body.classList.toggle('edit-mode', isEditMode);
+
+      const btn = document.getElementById('editToggleBtn');
+      const text = document.getElementById('editText');
+      const icon = document.getElementById('editIcon');
+      const banner = document.getElementById('statusBanner');
+
+      if (isEditMode) {
+        btn.classList.add('active');
+        text.textContent = '수정 모드 ON (종료하기)';
+        icon.textContent = '✏️';
+        banner.classList.add('show');
+        showToast('✏️ 직접 수정 모드가 켜졌습니다. 변경할 교실을 클릭하세요.');
+      } else {
+        btn.classList.remove('active');
+        text.textContent = '직접 수정 모드 ON';
+        icon.textContent = '✏️';
+        banner.classList.remove('show');
+        showToast('수정 모드가 종료되었습니다.');
+      }
+    }
+
+    function onCellClick(cellId) {
+      if (!isEditMode) return;
+      const dataset = getCurrentDataset();
+      const cell = dataset.find(c => c.id === cellId);
+      if (!cell) return;
+
+      editingCellId = cellId;
+      document.getElementById('modalTitle').textContent = `[${cell.orig_text || cell.text}] 수정`;
+      document.getElementById('cellTextInput').value = cell.text;
+      document.getElementById('cellThemeSelect').value = cell.category || 'default';
+      document.getElementById('smartCheck').checked = !!cell.smart;
+
+      document.getElementById('editModal').classList.add('active');
+      document.getElementById('cellTextInput').focus();
+    }
+
+    function closeModal() {
+      document.getElementById('editModal').classList.remove('active');
+      editingCellId = null;
+    }
+
+    function handleOverlayClick(e) {
+      if (e.target.id === 'editModal') closeModal();
+    }
+
+    function saveCellEdit() {
+      if (!editingCellId) return;
+      const dataset = getCurrentDataset();
+      const cell = dataset.find(c => c.id === editingCellId);
+      if (!cell) return;
+
+      const newText = document.getElementById('cellTextInput').value.trim();
+      const newCategory = document.getElementById('cellThemeSelect').value;
+      const isSmart = document.getElementById('smartCheck').checked;
+
+      if (newText) cell.text = newText;
+      cell.category = newCategory;
+      cell.smart = isSmart;
+
+      if (THEMES[newCategory]) {
+        cell.bg = THEMES[newCategory].bg;
+        cell.border = THEMES[newCategory].border;
+        cell.color = THEMES[newCategory].text;
+      }
+
+      localStorage.setItem('modeok_edit_' + currentTab, JSON.stringify(dataset));
+      renderCurrentTab();
+      closeModal();
+      showToast('✅ 교실 정보가 성공적으로 수정되었습니다.');
+    }
+
+    function resetCurrentTab() {
+      if (confirm('현재 화면의 수정한 모든 내용을 초기 기본값으로 되돌리시겠습니까?')) {
+        localStorage.removeItem('modeok_edit_' + currentTab);
+        if (currentTab === 'total') totalData = JSON.parse(JSON.stringify(DEFAULT_TOTAL));
+        else if (currentTab === 'main') mainData = JSON.parse(JSON.stringify(DEFAULT_MAIN));
+        else eastData = JSON.parse(JSON.stringify(DEFAULT_EAST));
+
+        renderCurrentTab();
+        showToast('🔄 현재 화면이 원래 상태로 초기화되었습니다.');
+      }
+    }
+
+    function doSearch() {
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const groups = document.querySelectorAll('.cell-group');
+      const dataset = getCurrentDataset();
+
+      groups.forEach(g => {
+        g.classList.remove('highlighted');
+        if (!query) return;
+
+        const cellId = g.getAttribute('data-id');
+        const cell = dataset.find(c => c.id === cellId);
+        if (cell && cell.text && cell.text.toLowerCase().includes(query)) {
+          g.classList.add('highlighted');
+        }
+      });
+    }
+
+    function exportCurrentMapPng() {
+      showToast('📸 고해상도 이미지를 생성하는 중입니다...');
+      const svg = document.getElementById('currentSvg');
+      const svgData = new XMLSerializer().serializeToString(svg);
+      const svgBlob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' });
+      const URL = window.URL || window.webkitURL || window;
+      const blobURL = URL.createObjectURL(svgBlob);
+
+      const image = new Image();
+      image.onload = () => {
+        const canvas = document.getElementById('exportCanvas');
+        canvas.width = 3508;
+        canvas.height = 2480;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+
+        const tabNames = { total: '종합배치도', main: '본관정면배치도', east: '동관가로형배치도' };
+        const fname = `2026학년도_모덕초_${tabNames[currentTab]}(수정본).png`;
+
+        const pngUrl = canvas.toDataURL('image/png');
+        const a = document.createElement('a');
+        a.download = fname;
+        a.href = pngUrl;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(blobURL);
+        showToast('✅ 이미지가 다운로드되었습니다: ' + fname);
+      };
+      image.src = blobURL;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toastMessage');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => { toast.classList.remove('show'); }, 3000);
+    }
+
+    window.onload = init;
+  </script>
+</body>
+</html>
